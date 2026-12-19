@@ -41,51 +41,99 @@ def _slack_lookup(trace, s):
 
 def replay(trace: Trace, budget, policy):
     """Return the number of misses of `policy` with `budget` columns
-    (None = unbounded)."""
+    (None = unbounded).
+
+    Same eviction rules as the online store in column_cache.py, so the
+    counts match an online run exactly: LFU evicts the least frequently
+    used column, ties to the least recently used; cert-slack evicts the
+    largest recorded screening slack, ties to the least recently used,
+    and falls back to LRU when no cached column has a slack yet;
+    cert-dead does the same over certified-dead columns (slack > 0) only.
+    Lazy heaps keep each event O(log B)."""
+    if budget is not None and budget >= compulsory(trace):
+        return compulsory(trace)
     if policy == 'opt':
         return _replay_opt(trace, budget)
-    cols: OrderedDict[int, None] = OrderedDict()
+    lru: OrderedDict[int, int] = OrderedDict()   # key -> last access time
     freq: dict[int, int] = {}
-    slack = None          # (sV, sW) of the latest screening
+    heap: list = []
+    ver = 0
+    slack = None
+    use_cert = policy in ('cert-dead', 'cert-slack')
+    use_lfu = policy == 'lfu'
+
+    def cert_entry(k, t):
+        if slack is None:
+            return None
+        x = slack[k % 2][k // 2]
+        if np.isnan(x) or (policy == 'cert-dead' and not x > 0.0):
+            return None
+        return (-float(x), t, k, ver)
+
+    def valid(e):
+        if use_lfu:
+            f, t, k = e
+            return lru.get(k) == t and freq.get(k) == f
+        _, t, k, v = e
+        return v == ver and lru.get(k) == t
+
+    def rebuild():
+        nonlocal heap
+        if use_lfu:
+            heap = [(freq[k], t, k) for k, t in lru.items()]
+        else:
+            heap = [e for e in (cert_entry(k, t) for k, t in lru.items())
+                    if e is not None]
+        heapq.heapify(heap)
+
     misses = 0
-    for kind, v in trace.events:
+    for t, (kind, v) in enumerate(trace.events):
         if kind == SCREEN:
             slack = _slack_lookup(trace, v)
+            if use_cert:
+                ver += 1
+                rebuild()
             continue
         if kind == DROP:
-            cols.pop(v, None)
+            lru.pop(v, None)
             continue
         freq[v] = freq.get(v, 0) + 1
-        if v in cols:
-            cols.move_to_end(v)
+        hit = v in lru
+        lru[v] = t
+        lru.move_to_end(v)
+        if use_lfu:
+            heapq.heappush(heap, (freq[v], t, v))
+        elif use_cert:
+            e = cert_entry(v, t)
+            if e is not None:
+                heapq.heappush(heap, e)
+        if hit:
             continue
         misses += 1
-        cols[v] = None
-        if budget is None or len(cols) <= budget:
+        if budget is None or len(lru) <= budget:
             continue
         victim = None
-        if policy in ('cert-dead', 'cert-slack') and slack is not None:
-            best = -np.inf
-            for k in cols:
-                if k == v:
+        if use_lfu or use_cert:
+            held = []
+            while heap:
+                e = heapq.heappop(heap)
+                if not valid(e):
                     continue
-                arr = slack[k % 2]
-                s = arr[k // 2]
-                if np.isnan(s):
+                if e[2] == v:
+                    held.append(e)
                     continue
-                if policy == 'cert-dead' and not s > 0.0:
-                    continue
-                if s > best:
-                    best, victim = s, k
-        if victim is None and policy == 'lfu':
-            victim = min((k for k in cols if k != v),
-                         key=lambda k: freq.get(k, 0))
+                victim = e[2]
+                break
+            for e in held:
+                heapq.heappush(heap, e)
         if victim is None:
-            for k in cols:
+            for k in lru:
                 if k != v:
                     victim = k
                     break
-        del cols[victim]
+        del lru[victim]
+        if len(heap) > 4 * len(lru) + 1024:
+            rebuild()
     return misses
 
 

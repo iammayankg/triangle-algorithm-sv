@@ -37,7 +37,7 @@ evicts the cached column with the largest recorded slack first.
 
 from __future__ import annotations
 
-import heapq
+from array import array
 from collections import OrderedDict
 
 import numpy as np
@@ -53,10 +53,34 @@ def key_of(side, orig):
     return 2 * int(orig) + side
 
 
+class Events:
+    """Packed event log: one int64 per event (value * 4 + kind), about
+    8 bytes an event instead of ~100 for a list of tuples.  Behaves like
+    a sequence of (kind, value) pairs."""
+
+    def __init__(self, codes=None):
+        self.codes = array('q') if codes is None else codes
+
+    def append(self, ev):
+        kind, value = ev
+        self.codes.append(int(value) * 4 + int(kind))
+
+    def __len__(self):
+        return len(self.codes)
+
+    def __getitem__(self, t):
+        c = self.codes[t]
+        return c & 3, c >> 2
+
+    def __iter__(self):
+        for c in self.codes:
+            yield c & 3, c >> 2
+
+
 class Trace:
     """Access trace in original indices.
 
-    events: list of (kind, value) with kind ACCESS (value = key), DROP
+    events: sequence of (kind, value) (packed, see Events) with kind ACCESS (value = key), DROP
     (value = key removed by a compaction: never accessed again) or SCREEN
     (value = index into `screens`).  screens[k] = (slackV, slackW, liveV,
     liveW) as arrays over *original* indices (NaN for points already
@@ -64,17 +88,16 @@ class Trace:
 
     def __init__(self, n0, m0):
         self.n0, self.m0 = int(n0), int(m0)
-        self.events: list[tuple[int, int]] = []
+        self.events = Events()
         self.screens: list[tuple[np.ndarray, ...]] = []
 
     def save(self, path, **meta):
-        kinds = np.array([k for k, _ in self.events], dtype=np.int8)
-        vals = np.array([v for _, v in self.events], dtype=np.int64)
+        codes = np.frombuffer(self.events.codes, dtype=np.int64)
         arrs = {}
         for s, (sV, sW, lV, lW) in enumerate(self.screens):
             arrs[f'sV{s}'], arrs[f'sW{s}'] = sV, sW
             arrs[f'lV{s}'], arrs[f'lW{s}'] = lV, lW
-        np.savez_compressed(path, kinds=kinds, vals=vals, n0=self.n0,
+        np.savez_compressed(path, codes=codes, n0=self.n0,
                             m0=self.m0, n_screens=len(self.screens),
                             meta=np.array(repr(meta)), **arrs)
 
@@ -82,13 +105,18 @@ class Trace:
     def load(path):
         z = np.load(path, allow_pickle=False)
         t = Trace(int(z['n0']), int(z['m0']))
-        t.events = list(zip(z['kinds'].tolist(), z['vals'].tolist()))
+        if 'codes' in z:
+            t.events = Events(array('q', z['codes'].astype(np.int64).tobytes()))
+        else:                       # traces written before 20 Dec 2026
+            for k, v in zip(z['kinds'].tolist(), z['vals'].tolist()):
+                t.events.append((k, v))
         t.screens = [(z[f'sV{s}'], z[f'sW{s}'], z[f'lV{s}'], z[f'lW{s}'])
                      for s in range(int(z['n_screens']))]
         return t
 
     def n_accesses(self):
-        return sum(1 for k, _ in self.events if k == ACCESS)
+        c = np.frombuffer(self.events.codes, dtype=np.int64)
+        return int(np.count_nonzero((c & 3) == ACCESS))
 
 
 class _Store:

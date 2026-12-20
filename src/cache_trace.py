@@ -63,7 +63,8 @@ def load(cell, n, seed, data_dir):
     return Xk[yk == 1], Xk[yk == 0], kind
 
 
-def run(cell, solver, n, seed, data_dir, mem_gb, trace_dir, shrink_every):
+def run(cell, solver, n, seed, data_dir, mem_gb, trace_dir, shrink_every,
+        time_cap=CAP):
     from kernel_ta import KernelETA
     V, W, kind = load(cell, n, seed, data_dir)
     mode, k = SOLVERS[solver]
@@ -79,7 +80,7 @@ def run(cell, solver, n, seed, data_dir, mem_gb, trace_dir, shrink_every):
             budget = None
     store = attach(ta, budget=budget, policy='lru')
     t0 = time.perf_counter()
-    r = ta.solve_distance(eps=EPS, max_iter=5_000_000, time_cap=CAP)
+    r = ta.solve_distance(eps=EPS, max_iter=5_000_000, time_cap=time_cap)
     t_solve = time.perf_counter() - t0
     tag = f'{cell}_{solver}_n{n}_s{seed}'
     trace_dir.mkdir(parents=True, exist_ok=True)
@@ -122,6 +123,8 @@ def main():
     ap.add_argument('--mem-gb', type=float, default=32.0,
                     help='online cache cap while tracing (0 = unbounded)')
     ap.add_argument('--shrink-every', type=int, default=50)
+    ap.add_argument('--time-cap', type=float, default=CAP,
+                    help='solve time cap in seconds (status timeout after)')
     ap.add_argument('--trace-dir', default='results/cache_traces')
     ap.add_argument('--out', default='results/cache_gate.json')
     a = ap.parse_args()
@@ -135,7 +138,7 @@ def main():
                     if (cell, solver, n, seed) in done:
                         continue
                     r = run(cell, solver, n, seed, a.data_dir, a.mem_gb,
-                            Path(a.trace_dir), a.shrink_every)
+                            Path(a.trace_dir), a.shrink_every, a.time_cap)
                     rows.append(r)
                     out.parent.mkdir(parents=True, exist_ok=True)
                     json.dump(rows, open(out, 'w'), indent=1)

@@ -1,0 +1,33 @@
+[gisette-lin eps=0.001 screen=False seed=0] 12.9s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=0.001 screen=False seed=1] 12.9s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=0.001 screen=False seed=2] 12.8s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=0.001 screen=True seed=0] 12.9s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=0.001 screen=True seed=1] 12.8s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=0.001 screen=True seed=2] 12.9s iters=821 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=1e-05 screen=False seed=0] 13.7s iters=1331 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=1e-05 screen=False seed=1] 13.9s iters=1331 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=1e-05 screen=False seed=2] 13.7s iters=1331 alive=6000/6000 compactions=0 converged
+[gisette-lin eps=1e-05 screen=True seed=0] 14.2s iters=1331 alive=1738/6000 compactions=16 converged
+[gisette-lin eps=1e-05 screen=True seed=1] 13.9s iters=1331 alive=1738/6000 compactions=16 converged
+[gisette-lin eps=1e-05 screen=True seed=2] 13.7s iters=1331 alive=1738/6000 compactions=16 converged
+[gisette-l2 eps=0.001 screen=False seed=0] 12.9s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=0.001 screen=False seed=1] 12.8s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=0.001 screen=False seed=2] 13.0s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=0.001 screen=True seed=0] 12.8s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=0.001 screen=True seed=1] 12.6s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=0.001 screen=True seed=2] 12.8s iters=831 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=1e-05 screen=False seed=0] 13.5s iters=1361 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=1e-05 screen=False seed=1] 14.1s iters=1361 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=1e-05 screen=False seed=2] 13.7s iters=1361 alive=6000/6000 compactions=0 converged
+[gisette-l2 eps=1e-05 screen=True seed=0] 14.7s iters=1361 alive=1808/6000 compactions=15 converged
+[gisette-l2 eps=1e-05 screen=True seed=1] 14.4s iters=1361 alive=1808/6000 compactions=15 converged
+[gisette-l2 eps=1e-05 screen=True seed=2] 14.7s iters=1361 alive=1808/6000 compactions=15 converged
+cell            eps screen       time (s)   iters   cols        alive compact first (s)       dist    acc status
+gisette-lin   1e-03  False    12.9 ±  0.2     821   1468   6000/6000      0.0       nan   3.663809  0.981 converged
+gisette-lin   1e-03   True    12.9 ±  0.2     821   1468   6000/6000      0.0       nan   3.663809  0.981 converged
+gisette-lin   1e-05  False    13.8 ±  0.2    1331   1469   6000/6000      0.0       nan   3.663808  0.981 converged
+gisette-lin   1e-05   True    13.9 ±  0.7    1331   1469   1738/6000     16.0      12.8   3.663808  0.981 converged
+gisette-l2    1e-03  False    12.9 ±  0.2     831   1480   6000/6000      0.0       nan   3.664605  0.981 converged
+gisette-l2    1e-03   True    12.7 ±  0.2     831   1480   6000/6000      0.0       nan   3.664605  0.981 converged
+gisette-l2    1e-05  False    13.7 ±  0.7    1361   1482   6000/6000      0.0       nan   3.664603  0.981 converged
+gisette-l2    1e-05   True    14.6 ±  0.5    1361   1482   1808/6000     15.0      13.5   3.664603  0.981 converged

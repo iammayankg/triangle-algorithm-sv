@@ -7,14 +7,12 @@
 # Run from your own machine, with gcloud signed in:
 #   PROJECT=<your-gcp-project> bash src/gcp_rerun_tables.sh
 # Optional: ZONE (default us-central1-a), VM (default tmlr-rerun),
-#           BRANCH (default claude/project-thread-8rvqay), KEEP=1 to keep the VM.
+#           KEEP=1 to keep the VM. Run from the repository root; HEAD is what runs.
 # Results land in ./results/gcp_dec2026/ on your machine; the VM is deleted
 # at the end unless KEEP=1. Expected run time about 1.5-2 h, cost a few dollars.
 set -euo pipefail
 : "${PROJECT:?set PROJECT to your GCP project id}"
 ZONE="${ZONE:-us-central1-a}"; VM="${VM:-tmlr-rerun}"
-BRANCH="${BRANCH:-claude/project-thread-8rvqay}"
-REPO="https://github.com/iammayankg/triangle-algorithm-sv.git"
 G="gcloud --project $PROJECT"
 
 $G compute instances create "$VM" --zone "$ZONE" \
@@ -25,9 +23,13 @@ $G compute instances create "$VM" --zone "$ZONE" \
 ssh_vm() { $G compute ssh "$VM" --zone "$ZONE" --command "$1"; }
 for i in $(seq 1 20); do ssh_vm true && break; sleep 10; done
 
-# The repo is private: pass a read-only token if git asks (GH_TOKEN env var).
+# The repo is private, so send the committed code (HEAD, without data/ and
+# results/) from the local checkout instead of cloning on the VM.
+SRC_TGZ="$(mktemp -d)/tas.tgz"
+git archive --format=tar.gz --prefix=tas/ -o "$SRC_TGZ" HEAD -- . ':!results' ':!data'
+$G compute scp --zone "$ZONE" "$SRC_TGZ" "$VM:tas.tgz"
 ssh_vm "set -e; sudo apt-get update -qq; sudo apt-get install -y -qq python3-venv git tmux curl bzip2;
-  git clone -q --branch $BRANCH https://\${GH_TOKEN:+x-access-token:$GH_TOKEN@}github.com/iammayankg/triangle-algorithm-sv.git tas;
+  tar xzf tas.tgz;
   cd tas; python3 -m venv .venv; .venv/bin/pip -q install -r requirements.txt;
   ./scripts/fetch_datasets.sh data"
 

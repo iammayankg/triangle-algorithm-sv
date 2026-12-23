@@ -1,0 +1,12 @@
+0 cells already done (shards), 3 to run, parallel=1
+[a9a C=0.1 seed=0] ETA=494.2s LIBLIN=1.7s (cell 497s)
+[w8a C=0.1 seed=0] ETA=720.1s LIBLIN=10.7s (cell 732s)
+[ijcnn1 C=0.1 seed=0] ETA=252.5s LIBLIN=0.1s (cell 254s)
+
+   dataset     C  solver |     time (mean±CI95) |     acc |     oracle
+       a9a   0.1     ETA |    494.17 ±   0.00 s |  0.8493 |      21187
+       a9a   0.1  LIBLIN |      1.67 ±   0.00 s |  0.8494 |         -1
+    ijcnn1   0.1     ETA |    252.49 ±   0.00 s |  0.9179 |      23349
+    ijcnn1   0.1  LIBLIN |      0.10 ±   0.00 s |  0.9179 |         -1
+       w8a   0.1     ETA |    720.11 ±   0.00 s |  0.9866 |      12585
+       w8a   0.1  LIBLIN |     10.75 ±   0.00 s |  0.9866 |         -1

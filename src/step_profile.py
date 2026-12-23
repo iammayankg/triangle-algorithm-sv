@@ -52,7 +52,7 @@ ORDER = SOLVERS + ['bpcg-side', 'cfw-qcmnp', 'fcfw']
 # added after the 2026-09-10 review: plain MDM and away-step FW with the exact
 # receiver search every iteration (prioritized=False), the one-sided
 # analogue of what Theorem 6 counts
-EXTRA = ['mdm-exact', 'afw-exact', 'guarded1-exact']
+EXTRA = ['mdm-exact', 'afw-exact', 'guarded1-exact', 'block16-exact']
 # added after the 2026-10-13 review: corrective FW (Halbey et al. 2025,
 # src/corrective_fw.py) on the side parametrisation -- local pairwise
 # steps only (= BPCG on side supports), the QC-MNP hybrid (a quadratic
@@ -164,7 +164,8 @@ def run_one(cell, solver, seed, data_dir):
         mode, k = {'mdm': ('mdm', 1), 'guarded1': ('block', 1),
                    'block16': ('block', 16), 'auto': ('block', 'auto'),
                    'mdm-exact': ('mdm', 1), 'afw-exact': ('away', 1),
-                   'guarded1-exact': ('block', 1)}[solver]
+                   'guarded1-exact': ('block', 1),
+                   'block16-exact': ('block', 16)}[solver]
         extra = dict(prioritized=False) if solver.endswith('-exact') else {}
         ta = Cls(V, W, step_mode=mode, block_size=k,
                  zigzag_strategy='pairwise', seed=0, **kw, **extra)

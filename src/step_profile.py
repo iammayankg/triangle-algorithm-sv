@@ -66,10 +66,56 @@ class Timers:
     def __init__(self, ta):
         self.ta = ta
         self.scan = self.column = self.step = 0.0
+        self.n_full_scans = self.n_select = self.n_side_updates = 0
+        self._depth = 0
+        self._count_full_scans()
+        self._count_side_updates()
         self._wrap('_select', 'scan')
         self._wrap_col('_gram_col_V')
         self._wrap_col('_gram_col_W')
         self._wrap('_step', 'step')
+
+    def _count_full_scans(self):
+        # _select reports whether it did a full O(n+m) scan (5th return value)
+        f = self.ta._select
+
+        def g(*a, **kw):
+            r = f(*a, **kw)
+            self.n_select += 1
+            self.n_full_scans += bool(r[4])
+            return r
+        self.ta._select = g
+
+    def _count_side_updates(self):
+        # one side update = one block transfer, pairwise transfer or
+        # toward/away step on V or on W
+        for name in ('_block_transfer_V', '_block_transfer_W', '_pairwise_p',
+                     '_pairwise_q', '_apply_p', '_apply_q'):
+            f = getattr(self.ta, name, None)
+            if f is None:
+                continue
+
+            def g(*a, f=f, **kw):
+                # count outermost calls only (a block transfer or pairwise
+                # transfer may call _apply_p/_apply_q internally)
+                self._depth += 1
+                try:
+                    r = f(*a, **kw)
+                finally:
+                    self._depth -= 1
+                if self._depth == 0 and (r is None or r):
+                    self.n_side_updates += 1
+                return r
+            setattr(self.ta, name, g)
+
+    def counters(self):
+        cache = 0
+        for d in (getattr(self.ta, '_colV', {}), getattr(self.ta, '_colW', {})):
+            for col in d.values():
+                cache += sum(getattr(x, 'nbytes', 0) for x in col)
+        return dict(n_full_scans=self.n_full_scans, n_select=self.n_select,
+                    n_side_updates=self.n_side_updates,
+                    cache_gb=cache / 1024 ** 3)
 
     def _wrap(self, name, key):
         f = getattr(self.ta, name)
@@ -180,6 +226,7 @@ def run_one(cell, solver, seed, data_dir):
                    dist=r.distance, status=r.status, n_drops=ta.n_drops,
                    gap=(r.distance - r.lower_bound) / r.distance, acc=a)
         out.update(tm.breakdown(r.time))
+        out.update(tm.counters())
         if solver == 'auto':
             hist = ta.k_history
             etas = [e for _, _, e, _ in hist if np.isfinite(e)]

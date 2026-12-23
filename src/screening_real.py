@@ -59,6 +59,7 @@ def run_one(cell, eps, shrink, seed, data_dir):
                            alive_after=int(keepV.sum() + keepW.sum())))
         return orig_compact(keepV, keepW)
     ta._compact = compact
+    ta.trace = []              # (iteration, seconds, UB, LB) at full scans
     r = ta.solve_distance(eps=eps, max_iter=2_000_000, time_cap=CAP)
     if kind == 'l2':
         w, b = sep_from_soft(ta, r)
@@ -72,7 +73,8 @@ def run_one(cell, eps, shrink, seed, data_dir):
                 status=r.status, acc=acc(w, b, Xt, yt), sv=r.sparsity,
                 n_total=n0, alive=ta.n + ta.m, n_compact=len(events),
                 first_compact_t=events[0]['t'] if events else None,
-                compactions=events)
+                compactions=events,
+                trace=[list(map(float, t)) for t in ta.trace[::max(1, len(ta.trace) // 400)]])
 
 
 def summarise(rows):

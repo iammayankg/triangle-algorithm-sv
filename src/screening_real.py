@@ -36,7 +36,7 @@ CELLS = ['gisette-lin', 'gisette-l2']
 EPSS = [1e-3, 1e-5]
 
 
-def run_one(cell, eps, shrink, seed, data_dir):
+def run_one(cell, eps, shrink, seed, data_dir, radius='legacy'):
     from full_battery import _load_cached, acc, sep_from_soft
     from soft_margin import SoftMarginTA
     from triangle_algorithm import EnhancedTriangleAlgorithm
@@ -45,7 +45,8 @@ def run_one(cell, eps, shrink, seed, data_dir):
     X, y, Xt, yt = _load_cached(name, data_dir, 100_000, seed)
     V, W = X[y == 1], X[y == 0]
     kw = dict(step_mode='block', block_size=16, zigzag_strategy='pairwise',
-              seed=0, shrink=shrink, shrink_every=25)
+              seed=0, shrink=shrink, shrink_every=25,
+              shrink_radius=radius)
     ta = SoftMarginTA(V, W, C=1.0, **kw) if kind == 'l2' \
         else EnhancedTriangleAlgorithm(V, W, **kw)
     n0 = ta.n + ta.m
@@ -67,7 +68,8 @@ def run_one(cell, eps, shrink, seed, data_dir):
         d2 = r.distance ** 2
         w = 2.0 * (r.p - r.q) / d2
         b = (float(r.q @ r.q) - float(r.p @ r.p)) / d2
-    return dict(cell=cell, eps=eps, shrink=shrink, seed=seed, time=r.time,
+    return dict(cell=cell, eps=eps, shrink=shrink, seed=seed, radius=radius,
+                time=r.time,
                 iters=r.iterations, oracle=ta.col_evals, dist=r.distance,
                 gap=(r.distance - r.lower_bound) / r.distance,
                 status=r.status, acc=acc(w, b, Xt, yt), sv=r.sparsity,
@@ -108,13 +110,15 @@ def main():
     ap.add_argument('--cells', nargs='*', default=CELLS)
     ap.add_argument('--seeds', type=int, default=3)
     ap.add_argument('--out', default='results/screening_real.json')
+    ap.add_argument('--radius', choices=['legacy', 'ball'], default='legacy',
+                    help="screening radius: 'ball' is the radius analysed in the paper")
     ap.add_argument('--single', nargs=4, metavar=('CELL', 'EPS', 'SHRINK', 'SEED'),
                     help='internal: run one configuration and print JSON')
     a = ap.parse_args()
     if a.single:
         cell, eps, sh, seed = a.single
         print(json.dumps(run_one(cell, float(eps), sh == '1', int(seed),
-                                 a.data_dir)))
+                                 a.data_dir, a.radius)))
         return
     out = Path(a.out)
     rows = json.load(open(out)) if out.exists() else []
@@ -129,7 +133,8 @@ def main():
                         continue
                     cmd = [sys.executable, str(HERE / 'screening_real.py'),
                            '--single', cell, str(eps), '1' if sh else '0',
-                           str(seed), '--data-dir', a.data_dir]
+                           str(seed), '--data-dir', a.data_dir,
+                           '--radius', a.radius]
                     p = subprocess.run(cmd, env=env, capture_output=True,
                                        text=True)
                     if p.returncode != 0:

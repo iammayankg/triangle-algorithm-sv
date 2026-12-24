@@ -73,6 +73,7 @@ class EnhancedTriangleAlgorithm:
                  anti_zigzag=True, zigzag_strategy='midpoint', prioritized=True,
                  step_mode='toward', refresh_every=100, full_scan_every=5,
                  shrink=False, shrink_every=50, shrink_min_frac=0.05,
+                 shrink_radius='legacy',
                  block_size=16, drop_skip=True, seed=None,
                  k_max=32, adapt_every=50, cost_ratio=20.0,
                  drop_frac_max=0.1, k_init=16):
@@ -113,6 +114,11 @@ class EnhancedTriangleAlgorithm:
         bounds remain valid.  Screening runs every `shrink_every`
         iterations and compacts only when at least `shrink_min_frac` of a
         class would be removed.
+
+        shrink_radius: 'legacy' uses r = sqrt(UB^2 - max(LB_best, 0)^2), safe
+        with the best lower bound seen so far; 'ball' uses the radius of the
+        paper, r = sqrt(UB (UB - max(LB, 0))), which is safe only with the
+        lower bound LB of the current iterate, so it recomputes that bound.
         """
         self.V = np.ascontiguousarray(V)
         self.W = np.ascontiguousarray(W)
@@ -157,6 +163,9 @@ class EnhancedTriangleAlgorithm:
         self.shrink = shrink
         self.shrink_every = int(shrink_every)
         self.shrink_min_frac = float(shrink_min_frac)
+        if shrink_radius not in ('legacy', 'ball'):
+            raise ValueError(shrink_radius)
+        self.shrink_radius = shrink_radius
         self.prioritized = prioritized
         self.refresh_every = refresh_every
         self.full_scan_every = full_scan_every
@@ -1054,8 +1063,17 @@ class EnhancedTriangleAlgorithm:
     def _screen_and_compact(self, lb_best):
         """Remove points certified to be outside the optimal support."""
         ub2 = self.dist2()
-        lb = max(lb_best, 0.0)
-        r2 = ub2 - lb * lb
+        if self.shrink_radius == 'ball':
+            # ||z - z*||^2 <= UB^2 - UB max(LB, 0) needs <z, z*> >= UB LB,
+            # which holds for the current iterate's LB but not for lb_best
+            ub = float(np.sqrt(ub2))
+            if ub <= 0.0:
+                return
+            lb = max(self._lower_bound(ub), 0.0)
+            r2 = ub2 - ub * lb
+        else:
+            lb = max(lb_best, 0.0)
+            r2 = ub2 - lb * lb
         if r2 <= 0.0:
             return
         r = float(np.sqrt(r2)) * (1.0 + 1e-9)

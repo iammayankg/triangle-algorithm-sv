@@ -1,0 +1,111 @@
+WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
+Created [https://www.googleapis.com/compute/v1/projects/gen-lang-client-0390502745/zones/us-central1-a/instances/tmlr-followup].
+WARNING: Some requests generated warnings:
+ - Disk size: '50 GB' is larger than image size: '10 GB'. You might need to resize the root repartition manually if the operating system does not support automatic resizing. See https://cloud.google.com/compute/docs/disks/add-persistent-disk#resize_pd for details.
+
+NAME           ZONE           MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
+tmlr-followup  us-central1-a  n2d-highmem-8               10.128.0.14  104.197.107.13  RUNNING
+Using private SSH key [/Users/mayank/.ssh/google_compute_engine] to log in.
+ssh: connect to host 104.197.107.13 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh tmlr-followup --project=gen-lang-client-0390502745 --zone=us-central1-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh tmlr-followup --project=gen-lang-client-0390502745 --zone=us-central1-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+Using private SSH key [/Users/mayank/.ssh/google_compute_engine] to log in.
+Warning: Permanently added 'compute.1325029969713254081' (ED25519) to the list of known hosts.
+mayank@104.197.107.13: Permission denied (publickey).
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh tmlr-followup --project=gen-lang-client-0390502745 --zone=us-central1-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh tmlr-followup --project=gen-lang-client-0390502745 --zone=us-central1-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+Using private SSH key [/Users/mayank/.ssh/google_compute_engine] to log in.
+Using private SSH key [/Users/mayank/.ssh/google_compute_engine] to log in.
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Selecting previously unselected package bzip2.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 80370 files and directories currently installed.)
+Preparing to unpack .../bzip2_1.0.8-5.1ubuntu0.1_amd64.deb ...
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb ...
+Unpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../python3-setuptools-whl_68.1.2-2ubuntu1.3_all.deb ...
+Unpacking python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Selecting previously unselected package python3.12-venv.
+Preparing to unpack .../python3.12-venv_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-venv (3.12.3-1ubuntu0.19) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../python3-venv_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-venv (3.12.3-0ubuntu2.1) ...
+Setting up python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Setting up python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Setting up bzip2 (1.0.8-5.1ubuntu0.1) ...
+Setting up python3.12-venv (3.12.3-1ubuntu0.19) ...
+Setting up python3-venv (3.12.3-0ubuntu2.1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+fetching a9a
+fetching a9a.t
+fetching w8a
+fetching w8a.t
+fetching ijcnn1.bz2
+fetching ijcnn1.t.bz2
+fetching gisette_scale.bz2
+fetching gisette_scale.t.bz2
+fetching covtype.libsvm.binary.scale.bz2
+fetching real-sim.bz2
+fetching rcv1_train.binary.bz2
+done: total 512240
+drwxrwxr-x  2 mayank mayank      4096 Dec 24 10:15 .
+drwxrwxr-x 10 mayank mayank      4096 Dec 24 10:14 ..
+-rw-rw-r--  1 mayank mayank   2329875 Dec 24 10:14 a9a
+-rw-rw-r--  1 mayank mayank   1164628 Dec 24 10:14 a9a.t
+-rw-rw-r--  1 mayank mayank  71183474 Dec 24 10:15 covtype.libsvm.binary.scale
+-rw-rw-r--  1 mayank mayank 253925051 Dec 24 10:15 gisette_scale
+-rw-rw-r--  1 mayank mayank  42499464 Dec 24 10:15 gisette_scale.t
+-rw-rw-r--  1 mayank mayank   7744897 Dec 24 10:14 ijcnn1
+-rw-rw-r--  1 mayank mayank  14213968 Dec 24 10:14 ijcnn1.t
+-rw-rw-r--  1 mayank mayank  36542228 Dec 24 10:15 rcv1_train.binary
+-rw-rw-r--  1 mayank mayank  90377515 Dec 24 10:15 real-sim
+-rw-rw-r--  1 mayank mayank   3478238 Dec 24 10:14 w8a
+-rw-rw-r--  1 mayank mayank   1045870 Dec 24 10:14 w8a.t
+Using private SSH key [/Users/mayank/.ssh/google_compute_engine] to log in.
+Running on tmlr-followup. Waiting for it to finish (checks every 5 min)...
+Deleted [https://www.googleapis.com/compute/v1/projects/gen-lang-client-0390502745/zones/us-central1-a/instances/tmlr-followup].
+Done: results/gcp_followup_dec2026/
+exit 0

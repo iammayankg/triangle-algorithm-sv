@@ -36,7 +36,7 @@ CELLS = ['gisette-lin', 'gisette-l2']
 EPSS = [1e-3, 1e-5]
 
 
-def run_one(cell, eps, shrink, seed, data_dir, radius='legacy'):
+def run_one(cell, eps, shrink, seed, data_dir, radius='legacy', every=25):
     from full_battery import _load_cached, acc, sep_from_soft
     from soft_margin import SoftMarginTA
     from triangle_algorithm import EnhancedTriangleAlgorithm
@@ -45,7 +45,7 @@ def run_one(cell, eps, shrink, seed, data_dir, radius='legacy'):
     X, y, Xt, yt = _load_cached(name, data_dir, 100_000, seed)
     V, W = X[y == 1], X[y == 0]
     kw = dict(step_mode='block', block_size=16, zigzag_strategy='pairwise',
-              seed=0, shrink=shrink, shrink_every=25,
+              seed=0, shrink=shrink, shrink_every=every,
               shrink_radius=radius)
     ta = SoftMarginTA(V, W, C=1.0, **kw) if kind == 'l2' \
         else EnhancedTriangleAlgorithm(V, W, **kw)
@@ -56,6 +56,7 @@ def run_one(cell, eps, shrink, seed, data_dir, radius='legacy'):
 
     def compact(keepV, keepW):
         events.append(dict(t=time.perf_counter() - t0,
+                           full_scans=len(ta.trace),
                            alive_before=ta.n + ta.m,
                            alive_after=int(keepV.sum() + keepW.sum())))
         return orig_compact(keepV, keepW)
@@ -69,6 +70,7 @@ def run_one(cell, eps, shrink, seed, data_dir, radius='legacy'):
         w = 2.0 * (r.p - r.q) / d2
         b = (float(r.q @ r.q) - float(r.p @ r.p)) / d2
     return dict(cell=cell, eps=eps, shrink=shrink, seed=seed, radius=radius,
+                every=every,
                 time=r.time,
                 iters=r.iterations, oracle=ta.col_evals, dist=r.distance,
                 gap=(r.distance - r.lower_bound) / r.distance,
@@ -112,29 +114,42 @@ def main():
     ap.add_argument('--out', default='results/screening_real.json')
     ap.add_argument('--radius', choices=['legacy', 'ball'], default='legacy',
                     help="screening radius: 'ball' is the radius analysed in the paper")
+    ap.add_argument('--every', type=int, default=25)
+    ap.add_argument('--everys', type=int, nargs='*', default=None,
+                    help='controlled sweep: screening frequencies to run')
+    ap.add_argument('--radii', nargs='*', default=None,
+                    help='controlled sweep: screening radii to run')
+    ap.add_argument('--epss', type=float, nargs='*', default=None)
     ap.add_argument('--single', nargs=4, metavar=('CELL', 'EPS', 'SHRINK', 'SEED'),
                     help='internal: run one configuration and print JSON')
     a = ap.parse_args()
     if a.single:
         cell, eps, sh, seed = a.single
         print(json.dumps(run_one(cell, float(eps), sh == '1', int(seed),
-                                 a.data_dir, a.radius)))
+                                 a.data_dir, a.radius, a.every)))
         return
     out = Path(a.out)
     rows = json.load(open(out)) if out.exists() else []
-    done = {(r['cell'], r['eps'], r['shrink'], r['seed']) for r in rows}
+    key = lambda r: (r['cell'], r['eps'], r['shrink'], r['seed'],
+                     r.get('radius') if r['shrink'] else None,
+                     r.get('every', 25) if r['shrink'] else None)
+    done = {key(r) for r in rows}
+    radii = a.radii or [a.radius]
+    everys = a.everys or [a.every]
+    confs = [(False, None, None)] + [(True, rd, ev) for rd in radii for ev in everys]
     env = dict(os.environ, OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
                OPENBLAS_NUM_THREADS='1')
     for cell in a.cells:
-        for eps in EPSS:
-            for sh in (False, True):
+        for eps in (a.epss or EPSS):
+            for sh, rd, ev in confs:
                 for seed in range(a.seeds):
-                    if (cell, eps, sh, seed) in done:
+                    if (cell, eps, sh, seed, rd, ev) in done:
                         continue
                     cmd = [sys.executable, str(HERE / 'screening_real.py'),
                            '--single', cell, str(eps), '1' if sh else '0',
                            str(seed), '--data-dir', a.data_dir,
-                           '--radius', a.radius]
+                           '--radius', rd or radii[0],
+                           '--every', str(ev or 25)]
                     p = subprocess.run(cmd, env=env, capture_output=True,
                                        text=True)
                     if p.returncode != 0:

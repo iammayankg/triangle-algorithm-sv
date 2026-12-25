@@ -42,13 +42,25 @@ class BPCGResult:
     n_fw: int = 0
     n_pw: int = 0
     n_drops: int = 0
+    n_lmo: int = 0
     alpha: dict = field(default_factory=dict)
     beta: dict = field(default_factory=dict)
 
 
 class BPCG:
     def __init__(self, V, W, *, kernel='linear', gamma=None, reg_C=None,
-                 refresh_every=500):
+                 refresh_every=500, lazy=False, lazy_K=2.0, marks=None):
+        """lazy=True: lazified BPCG (Tsuji, Tanaka, Pokutta 2022, Alg. 2):
+        a local pairwise step is taken whenever its gap is at least the
+        threshold Phi, without calling the FW oracle; otherwise the oracle
+        is called and a FW step taken if its gap is at least Phi/lazy_K,
+        else Phi is halved.  The stopping test needs the FW gap, so it is
+        applied only at oracle calls (counted in n_lmo).
+
+        marks: optional sorted list of relative gaps; the first
+        (iteration, seconds, col_evals, n_lmo) at which the certified
+        relative gap g_fw/||z||^2 falls to each is stored in self.mark_hits.
+        """
         self.V = np.ascontiguousarray(V, dtype=np.float64)
         self.W = np.ascontiguousarray(W, dtype=np.float64)
         self.n, self.m = len(self.V), len(self.W)
@@ -56,6 +68,10 @@ class BPCG:
         self.gamma = gamma
         self.C = reg_C
         self.refresh_every = refresh_every
+        self.lazy = bool(lazy)
+        self.lazy_K = float(lazy_K)
+        self.marks = sorted(marks or [], reverse=True)
+        self.mark_hits = {}
         self.col_evals = 0
         self._cV: dict[int, tuple[np.ndarray, np.ndarray]] = {}
         self._cW: dict[int, tuple[np.ndarray, np.ndarray]] = {}
@@ -164,7 +180,8 @@ class BPCG:
         self.be_arr = np.zeros(self.m)
         self._add(i0, j0, 1.0)
         self._refresh()
-        n_fw = n_pw = n_drops = 0
+        n_fw = n_pw = n_drops = n_lmo = 0
+        phi = None
         status = 'maxiter'
         it = 0
         lb = 0.0
@@ -182,22 +199,38 @@ class BPCG:
                 status = 'intersect'
                 break
             ub = np.sqrt(zz)
-            iF = int(np.argmin(fV))
-            jF = int(np.argmax(fW))
-            f_fw = float(fV[iF] - fW[jF])
-            g_fw = zz - f_fw
-            lb = max(f_fw, 0.0) / ub
-            if g_fw / zz <= eps:
-                status = 'converged'
-                break
-            if time_cap is not None and time.perf_counter() - t0 > time_cap:
-                status = 'timeout'
-                break
             iA = int(np.argmax(fS))
             iS = int(np.argmin(fS))
             aA, aS = keys[iA], keys[iS]
             g_loc = float(fS[iA] - fS[iS])
-            if g_loc >= g_fw and aA != aS:
+            if time_cap is not None and time.perf_counter() - t0 > time_cap:
+                status = 'timeout'
+                break
+            if self.lazy and phi is not None and g_loc >= phi and aA != aS:
+                lmo = False
+            else:
+                lmo = True
+                n_lmo += 1
+                iF = int(np.argmin(fV))
+                jF = int(np.argmax(fW))
+                f_fw = float(fV[iF] - fW[jF])
+                g_fw = zz - f_fw
+                lb = max(f_fw, 0.0) / ub
+                rel = g_fw / zz
+                while self.marks and rel <= self.marks[0]:
+                    self.mark_hits[self.marks.pop(0)] = (
+                        it, time.perf_counter() - t0, self.col_evals, n_lmo)
+                if rel <= eps:
+                    status = 'converged'
+                    break
+                if self.lazy:
+                    if phi is None:
+                        phi = g_fw / 2.0
+                    if g_fw < phi / self.lazy_K and not (g_loc >= phi and aA != aS):
+                        phi /= 2.0
+                        continue
+            if aA != aS and ((not lmo) or (not self.lazy and g_loc >= g_fw)
+                             or (self.lazy and g_loc >= phi)):
                 # local pairwise step aA -> aS, capped at lambda_{aA}
                 den = self._atom_sq(aS, aA)
                 cap = self.lam[aA]
@@ -238,7 +271,7 @@ class BPCG:
         return BPCGResult(distance=float(ub), lower_bound=float(lb),
                           iterations=it, time=el, status=status,
                           sparsity=len(self.lam), n_fw=n_fw, n_pw=n_pw,
-                          n_drops=n_drops, alpha=dict(self.alpha),
+                          n_drops=n_drops, n_lmo=n_lmo, alpha=dict(self.alpha),
                           beta=dict(self.beta))
 
     # ----- classifier -------------------------------------------------------

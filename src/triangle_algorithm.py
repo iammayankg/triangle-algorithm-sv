@@ -41,6 +41,7 @@ The four enhancements from the paper (all individually switchable):
 from __future__ import annotations
 
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -49,6 +50,31 @@ _EPS_NUM = 1e-12  # numerical slack for strict inequalities
 # support threshold: a convex weight at or below this is treated as zero
 # by every step (pair selection, away/pairwise/block bookkeeping)
 _W_MIN = 1e-12
+
+
+class _LRU(OrderedDict):
+    """Column cache with a budget shared with a peer cache (the other
+    class): get() marks an entry as recently used, and inserting beyond
+    the joint budget evicts this cache's least recently used entries."""
+
+    def __init__(self, budget):
+        super().__init__()
+        self.budget = max(int(budget), 1)
+        self.peer = None
+        self.evictions = 0
+
+    def get(self, key, default=None):
+        if key in self:
+            self.move_to_end(key)
+            return self[key]
+        return default
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        peer = 0 if self.peer is None else len(self.peer)
+        while len(self) + peer > self.budget and len(self) > 1:
+            self.popitem(last=False)
+            self.evictions += 1
 
 
 @dataclass
@@ -76,7 +102,7 @@ class EnhancedTriangleAlgorithm:
                  shrink_radius='legacy',
                  block_size=16, drop_skip=True, seed=None,
                  k_max=32, adapt_every=50, cost_ratio=20.0,
-                 drop_frac_max=0.1, k_init=16, guard=True):
+                 drop_frac_max=0.1, k_init=16, guard=True, cache_max=None):
         """zigzag_strategy: what to do when an i,j,i,j pivot cycle is detected.
           'midpoint' - pivot on the midpoint of the two cycling vertices
                        (the strategy suggested in the paper);
@@ -114,6 +140,11 @@ class EnhancedTriangleAlgorithm:
         bounds remain valid.  Screening runs every `shrink_every`
         iterations and compacts only when at least `shrink_min_frac` of a
         class would be removed.
+
+        cache_max: optional budget on the number of cached Gram/kernel
+        columns (both classes together); the least recently used column is
+        evicted when the budget is exceeded and recomputed on its next use
+        (counted in col_evals).  None keeps every column (the default).
 
         shrink_radius: 'legacy' uses r = sqrt(UB^2 - max(LB_best, 0)^2), safe
         with the best lower bound seen so far; 'ball' uses the radius of the
@@ -201,12 +232,17 @@ class EnhancedTriangleAlgorithm:
         # lazy Gram-column caches: idx -> (V @ x, W @ x) for x = V[idx] / W[idx]
         self._colV: dict[int, tuple[np.ndarray, np.ndarray]] = {}
         self._colW: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+        self.cache_max = None if cache_max is None else int(cache_max)
+        self._wrap_lru()
         # oracle counter: O(nd) column evaluations (cache misses) - an
         # implementation-independent cost metric for benchmarking
         self.col_evals = 0
         # optional convergence trace: set to a list before solve_distance
         # to receive (iteration, elapsed_s, UB, LB_best) at every full scan
         self.trace = None
+        # optional work trace, aligned with trace: set to a list to receive
+        # col_evals at the same full scans
+        self.trace_cols = None
 
     # ------------------------------------------------------------------
     # state initialisation & cache plumbing
@@ -1136,7 +1172,18 @@ class EnhancedTriangleAlgorithm:
                       for i, (cV, cW) in self._colV.items() if keepV[i]}
         self._colW = {mapW[j]: (cV[idxV], cW[idxW])
                       for j, (cV, cW) in self._colW.items() if keepW[j]}
+        self._wrap_lru()
         self._compact_extra(idxV, idxW)
+
+    def _wrap_lru(self):
+        """Turn the column caches into LRU caches when cache_max is set."""
+        if self.cache_max is None:
+            return
+        cV, cW = _LRU(self.cache_max), _LRU(self.cache_max)
+        cV.peer, cW.peer = cW, cV
+        dict.update(cV, self._colV)
+        dict.update(cW, self._colW)
+        self._colV, self._colW = cV, cW
 
     def _compact_extra(self, idxV, idxW):
         """Hook for subclasses holding extra per-point arrays."""
@@ -1251,6 +1298,8 @@ class EnhancedTriangleAlgorithm:
                 if self.trace is not None:
                     self.trace.append((it, time.perf_counter() - t0,
                                        ub, lb_best))
+                    if self.trace_cols is not None:
+                        self.trace_cols.append(self.col_evals)
                 if ub - lb_best <= eps * ub:
                     status = 'converged'
                     break

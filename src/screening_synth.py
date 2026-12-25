@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import time
+
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -40,18 +42,35 @@ def configs():
         yield dict(part='B', eps=1e-5, d=1000, k=k, rng=int(k * 100))
 
 
-def run_one(cfg, shrink, radius):
+def run_one(cfg, shrink, radius, every=25):
     from data import generate_two_balls
     from triangle_algorithm import EnhancedTriangleAlgorithm
     V, W = generate_two_balls(cfg['d'], 5000, cfg['k'],
                               rng=np.random.default_rng(cfg['rng']))
     ta = EnhancedTriangleAlgorithm(V, W, step_mode='block', block_size=16,
                                    zigzag_strategy='pairwise', seed=0,
-                                   shrink=shrink, shrink_every=25,
+                                   shrink=shrink, shrink_every=every,
                                    shrink_radius=radius)
     n0 = ta.n + ta.m
+    events = []
+    t0 = time.perf_counter()
+    orig_compact = ta._compact
+    it_box = [0]
+    orig_step = ta._step
+
+    def step(*a_, **kw_):
+        it_box[0] += 1
+        return orig_step(*a_, **kw_)
+
+    def compact(keepV, keepW):
+        events.append(dict(t=time.perf_counter() - t0, it=it_box[0],
+                           alive_before=ta.n + ta.m,
+                           alive_after=int(keepV.sum() + keepW.sum())))
+        return orig_compact(keepV, keepW)
+    ta._compact, ta._step = compact, step
     r = ta.solve_distance(eps=cfg['eps'], max_iter=200_000)
-    return dict(cfg, shrink=shrink, radius=radius, time=r.time,
+    return dict(cfg, shrink=shrink, radius=radius, every=every,
+                compactions=events, time=r.time,
                 iters=r.iterations, dist=r.distance,
                 gap=(r.distance - r.lower_bound) / r.distance,
                 status=r.status, n_total=n0, alive=ta.n + ta.m)
@@ -63,22 +82,33 @@ def main():
     ap.add_argument('--radius', choices=['legacy', 'ball'], default='ball')
     ap.add_argument('--single', help='internal: JSON config to run')
     ap.add_argument('--shrink', type=int, default=0)
+    ap.add_argument('--every', type=int, default=25)
+    ap.add_argument('--everys', type=int, nargs='*', default=None,
+                    help='controlled sweep: screening frequencies to run')
+    ap.add_argument('--radii', nargs='*', default=None)
     a = ap.parse_args()
     if a.single:
-        print(json.dumps(run_one(json.loads(a.single), bool(a.shrink), a.radius)))
+        print(json.dumps(run_one(json.loads(a.single), bool(a.shrink), a.radius,
+                                 a.every)))
         return
     out = Path(a.out)
     rows = json.load(open(out)) if out.exists() else []
-    key = lambda r: (r['part'], r['eps'], r['d'], r['k'], r['rng'], r['shrink'])
+    key = lambda r: (r['part'], r['eps'], r['d'], r['k'], r['rng'], r['shrink'],
+                     r.get('radius') if r['shrink'] else None,
+                     r.get('every', 25) if r['shrink'] else None)
+    radii = a.radii or [a.radius]
+    everys = a.everys or [a.every]
+    confs = [(False, None, None)] + [(True, rd, ev) for rd in radii for ev in everys]
     done = {key(r) for r in rows}
     env = dict(os.environ, OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
                OPENBLAS_NUM_THREADS='1')
     for cfg in configs():
-        for sh in (False, True):
-            if key(dict(cfg, shrink=sh)) in done:
+        for sh, rd, ev in confs:
+            if key(dict(cfg, shrink=sh, radius=rd, every=ev)) in done:
                 continue
             cmd = [sys.executable, str(HERE / 'screening_synth.py'), '--single',
-                   json.dumps(cfg), '--shrink', str(int(sh)), '--radius', a.radius]
+                   json.dumps(cfg), '--shrink', str(int(sh)),
+                   '--radius', rd or radii[0], '--every', str(ev or 25)]
             p = subprocess.run(cmd, env=env, capture_output=True, text=True)
             if p.returncode != 0:
                 print(p.stderr, file=sys.stderr)

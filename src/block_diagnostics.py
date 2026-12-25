@@ -44,7 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 EPS, CAP, C = 1e-3, 600.0, 1.0
 
 
-def run_cell(cell, k, seed, data_dir):
+def run_cell(cell, k, seed, data_dir, exact=False):
     from full_battery import _load_cached
     from regime_battery import _subsample
     from soft_margin import SoftMarginTA
@@ -55,13 +55,15 @@ def run_cell(cell, k, seed, data_dir):
     if kind == 'l2':
         V, W = X[y == 1], X[y == 0]
         ta = SoftMarginTA(V, W, C=C, step_mode='block', block_size=k,
-                          zigzag_strategy='pairwise', seed=0)
+                          zigzag_strategy='pairwise', seed=0,
+                          prioritized=not exact)
     else:
         Xk, yk = _subsample(X, y, 10_000, seed)
         V, W = Xk[yk == 1], Xk[yk == 0]
         ta = KernelETA(V, W, kernel='rbf', gamma=1.0 / X.shape[1], reg_C=C,
                        step_mode='block', block_size=k,
-                       zigzag_strategy='pairwise', seed=0)
+                       zigzag_strategy='pairwise', seed=0,
+                       prioritized=not exact)
     ta.diag = []
     scan_t, step_t = [], []
     sel, stp = ta._select, ta._step
@@ -192,6 +194,8 @@ def main():
     ap.add_argument('--out', default='results/block_diag.json')
     ap.add_argument('--keep-records', action='store_true',
                     help='store every per-step record (large); default keeps summaries only')
+    ap.add_argument('--exact', action='store_true',
+                    help='exact receiver search every iteration (the analysed algorithm)')
     a = ap.parse_args()
     out = Path(a.out)
     runs = json.load(open(out)) if out.exists() else []
@@ -201,8 +205,10 @@ def main():
             for seed in range(a.seeds):
                 if (cell, k, seed) in done:
                     continue
-                run = run_cell(cell, k, seed, a.data_dir)
+                run = run_cell(cell, k, seed, a.data_dir, exact=a.exact)
                 S = summarise(run)
+                S['exact'] = a.exact
+                S['step_kinds'] = run['step_kinds']
                 if a.keep_records:
                     S['records'] = run['diag']
                 print_summary(S)

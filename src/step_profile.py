@@ -59,6 +59,25 @@ EXTRA = ['mdm-exact', 'afw-exact', 'guarded1-exact', 'block16-exact',
 # steps only (= BPCG on side supports), the QC-MNP hybrid (a quadratic
 # correction whenever a new atom has entered), and fully-corrective FW
 CORRECTIVE = ['bpcg-side', 'cfw-qcmnp', 'fcfw']
+# added after the third paperreview.ai review (Dec 2026): lazified BPCG
+# (Tsuji et al. 2022, Alg. 2), the Enhanced Triangle Algorithm of Gupta and
+# Kalantari (single toward steps with caching and prioritized search), and
+# blockK-exact for any K (k sweep)
+REVIEW3 = ['lbpcg', 'eta']
+# per-run options (--opts JSON): eps, cap, cache_max (column budget),
+# n_sub (kernel subsample size), marks (relative gaps to record work at)
+OPTS = {}
+
+
+def _marks_from_trace(trace, cols, marks):
+    """First (iteration, seconds, col_evals, full-scan index) at which the
+    certified relative gap (UB - LB)/UB falls to each mark."""
+    hits, ms = {}, sorted(marks, reverse=True)
+    for n, (it, t, ub, lb) in enumerate(trace):
+        rel = (ub - lb) / ub if ub > 0 else 0.0
+        while ms and rel <= ms[0]:
+            hits[ms.pop(0)] = (it, t, cols[n] if cols else None, n + 1)
+    return {f'{k:g}': v for k, v in hits.items()}
 
 
 class Timers:
@@ -156,6 +175,11 @@ def run_one(cell, solver, seed, data_dir):
     from soft_margin import SoftMarginTA
     from kernel_ta import KernelETA
 
+    eps = OPTS.get('eps', EPS)
+    cap = OPTS.get('cap', CAP)
+    marks = OPTS.get('marks') or []
+    cache_max = OPTS.get('cache_max')
+    n_sub = int(OPTS.get('n_sub', 10_000))
     name, kind = cell.rsplit('-', 1)
     X, y, Xt, yt = _load_cached(name, data_dir, 100_000, seed)
     if kind == 'l2':
@@ -163,12 +187,13 @@ def run_one(cell, solver, seed, data_dir):
         kw = dict(C=C)
         Cls, kern = SoftMarginTA, None
     else:
-        Xk, yk = _subsample(X, y, 10_000, seed)
+        Xk, yk = _subsample(X, y, n_sub, seed)
         V, W = Xk[yk == 1], Xk[yk == 0]
         gamma = 1.0 / X.shape[1]
         kw = dict(kernel='rbf', gamma=gamma, reg_C=C)
         Cls, kern = KernelETA, gamma
-    out = dict(cell=cell, solver=solver, seed=seed)
+    out = dict(cell=cell, solver=solver, seed=seed, n=len(V) + len(W))
+    out.update({k: v for k, v in OPTS.items() if k != 'marks'})
     if solver in CORRECTIVE:
         from corrective_fw import CorrectiveFW
         rule = {'bpcg-side': 'lps', 'cfw-qcmnp': 'qcmnp', 'fcfw': 'fcfw'}[solver]
@@ -198,29 +223,42 @@ def run_one(cell, solver, seed, data_dir):
                    n_qc_fallback=r.n_qc_fallback, max_support=r.max_support,
                    t_column=t_col[0], t_linalg=r.t_linalg, t_step=r.t_linalg,
                    t_other=max(r.time - t_col[0] - r.t_linalg, 0.0))
-    elif solver == 'bpcg':
+    elif solver in ('bpcg', 'lbpcg'):
         s = BPCG(V, W, kernel='linear' if kind == 'l2' else 'rbf',
-                 gamma=kern, reg_C=C)
-        r = s.solve_distance(eps=EPS, max_iter=2_000_000, time_cap=CAP)
+                 gamma=kern, reg_C=C, lazy=(solver == 'lbpcg'), marks=marks)
+        r = s.solve_distance(eps=eps, max_iter=50_000_000, time_cap=cap)
         pred = (s.decision_function(Xt) > 0).astype(int)
         out.update(time=r.time, iters=r.iterations, oracle=s.col_evals,
                    dist=r.distance, status=r.status, n_drops=r.n_drops,
                    gap=(r.distance - r.lower_bound) / r.distance,
-                   acc=float(np.mean(pred == yt)))
+                   acc=float(np.mean(pred == yt)), n_lmo=r.n_lmo,
+                   n_full_scans=r.n_lmo, n_fw=r.n_fw, n_pw=r.n_pw,
+                   marks={f'{k:g}': v for k, v in s.mark_hits.items()})
     else:
-        mode, k = {'mdm': ('mdm', 1), 'guarded1': ('block', 1),
+        table = {'mdm': ('mdm', 1), 'guarded1': ('block', 1), 'eta': ('toward', 1),
                    'block16': ('block', 16), 'auto': ('block', 'auto'),
                    'mdm-exact': ('mdm', 1), 'afw-exact': ('away', 1),
                    'guarded1-exact': ('block', 1),
                    'block16-exact': ('block', 16),
-                   'manno16-exact': ('block', 16)}[solver]
+                   'manno16-exact': ('block', 16)}
+        if solver not in table and solver.startswith('block') \
+                and solver.endswith('-exact'):
+            table[solver] = ('block', int(solver[5:-6]))
+        mode, k = table[solver]
         extra = dict(prioritized=False) if solver.endswith('-exact') else {}
         if solver.startswith('manno'):
             extra['guard'] = False
-        ta = Cls(V, W, step_mode=mode, block_size=k,
-                 zigzag_strategy='pairwise', seed=0, **kw, **extra)
+        if solver == 'eta':
+            # the Enhanced Triangle Algorithm as published: toward steps
+            # with the midpoint anti-zig-zag remedy and prioritized search
+            extra['zigzag_strategy'] = 'midpoint'
+        if cache_max is not None:
+            extra['cache_max'] = int(cache_max)
+        extra.setdefault('zigzag_strategy', 'pairwise')
+        ta = Cls(V, W, step_mode=mode, block_size=k, seed=0, **kw, **extra)
+        ta.trace, ta.trace_cols = [], []
         tm = Timers(ta)
-        r = ta.solve_distance(eps=EPS, max_iter=2_000_000, time_cap=CAP)
+        r = ta.solve_distance(eps=eps, max_iter=50_000_000, time_cap=cap)
         if kind == 'l2':
             w, b = sep_from_soft(ta, r)
             a = acc(w, b, Xt, yt)
@@ -231,6 +269,10 @@ def run_one(cell, solver, seed, data_dir):
                    gap=(r.distance - r.lower_bound) / r.distance, acc=a)
         out.update(tm.breakdown(r.time))
         out.update(tm.counters())
+        out.update(step_kinds=dict(ta.step_kinds),
+                   marks=_marks_from_trace(ta.trace, ta.trace_cols, marks),
+                   evictions=sum(getattr(c, 'evictions', 0)
+                                 for c in (ta._colV, ta._colW)))
         if solver == 'auto':
             hist = ta.k_history
             etas = [e for _, _, e, _ in hist if np.isfinite(e)]
@@ -274,30 +316,37 @@ def main():
     ap.add_argument('--solvers', nargs='*', default=SOLVERS)
     ap.add_argument('--seeds', type=int, default=3)
     ap.add_argument('--out', default='results/step_profile.json')
+    ap.add_argument('--opts', default='{}',
+                    help='JSON run options: eps, cap, cache_max, n_sub, marks')
+    ap.add_argument('--tag', default='',
+                    help='label stored with each row; rows are resumed per tag')
     ap.add_argument('--single', nargs=3, metavar=('CELL', 'SOLVER', 'SEED'),
                     help='internal: run one configuration and print JSON')
     a = ap.parse_args()
+    OPTS.update(json.loads(a.opts))
     if a.single:
         cell, solver, seed = a.single
         print(json.dumps(run_one(cell, solver, int(seed), a.data_dir)))
         return
     out = Path(a.out)
     rows = json.load(open(out)) if out.exists() else []
-    done = {(r['cell'], r['solver'], r['seed']) for r in rows}
+    done = {(r['cell'], r['solver'], r['seed'], r.get('tag', '')) for r in rows}
     env = dict(os.environ, OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
                OPENBLAS_NUM_THREADS='1')
     for cell in a.cells:
         for solver in a.solvers:
             for seed in range(a.seeds):
-                if (cell, solver, seed) in done:
+                if (cell, solver, seed, a.tag) in done:
                     continue
                 cmd = [sys.executable, str(HERE / 'step_profile.py'), '--single',
-                       cell, solver, str(seed), '--data-dir', a.data_dir]
+                       cell, solver, str(seed), '--data-dir', a.data_dir,
+                       '--opts', a.opts]
                 p = subprocess.run(cmd, env=env, capture_output=True, text=True)
                 if p.returncode != 0:
                     print(p.stderr, file=sys.stderr)
                     raise SystemExit(f'{cell} {solver} seed {seed} failed')
                 r = json.loads(p.stdout.strip().splitlines()[-1])
+                r['tag'] = a.tag
                 rows.append(r)
                 out.parent.mkdir(parents=True, exist_ok=True)
                 json.dump(rows, open(out, 'w'), indent=1)

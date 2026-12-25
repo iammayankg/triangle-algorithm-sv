@@ -7,7 +7,7 @@ dist(conv(A on F), conv(A off F)).  The guarded block solver (exact scan,
 two-sided schedule, k = 16) is then run with screening every iteration
 (radius of the paper), and the observed contraction, drop count and
 screening activation are compared with rho = (delta/M)^2/16, the
-iteration bound of Corollary 1 and H = tau^4/(648 R^2 L^4) of Theorem 2.
+iteration bound of Corollary 1 and H = tau^4/(128 R^2 L^4) of Theorem 2.
 
 Usage: python3 src/bound_example.py --out results/bound_example.json
 """
@@ -85,7 +85,7 @@ def main():
     taus = np.concatenate([tauV, tauW])
     tau = float(taus[taus > 1e-7].min())
     rho = (delta / M) ** 2 / 16
-    H = tau ** 4 / (648 * R ** 2 * L ** 4)
+    H = tau ** 4 / (128 * R ** 2 * L ** 4)
     k = a.k
     zeta = 2 * k + 1
 

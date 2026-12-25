@@ -1,0 +1,705 @@
+gisette-l2 k=1 seed=0: 17.8 s, 3416 it, 6782 block calls, kinds {'block': 948, 'mdm': 5581, 'toward': 166, 'drop': 87}, status converged
+  pair 1 capped on 4.0% of calls; k' mean 1.0; 4% of pairs capped; misses/call 0.20 (receiver 1 a miss on 20%); support 1->610 (max 627); drops 87
+  uncapped-pair-1 calls (6512): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 4.53 [4.24, 5.11]; progress per unit cost vs MDM median 0.22 [0.20, 0.24], >1 on 0%
+    with the fixed per-iteration overhead (0.29 ms/it) in both costs: C_B/C_1 median 1.41, progress per unit cost median 0.71 [0.67, 0.73], >1 on 0%
+  time split (s): scan 0.07 | pairs 0.61 cols 14.90 assemble 0.13 guard 0.15 update 0.41 | dry-run single updates 0.13 | step total 16.77 of 17.83
+gisette-l2 k=1 seed=1: 17.6 s, 3416 it, 6782 block calls, kinds {'block': 948, 'mdm': 5581, 'toward': 166, 'drop': 87}, status converged
+  pair 1 capped on 4.0% of calls; k' mean 1.0; 4% of pairs capped; misses/call 0.20 (receiver 1 a miss on 20%); support 1->610 (max 627); drops 87
+  uncapped-pair-1 calls (6512): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 4.67 [4.38, 5.21]; progress per unit cost vs MDM median 0.21 [0.19, 0.23], >1 on 0%
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 1.41, progress per unit cost median 0.71 [0.67, 0.72], >1 on 0%
+  time split (s): scan 0.07 | pairs 0.59 cols 14.82 assemble 0.12 guard 0.14 update 0.37 | dry-run single updates 0.12 | step total 16.58 of 17.61
+gisette-l2 k=1 seed=2: 17.1 s, 3416 it, 6782 block calls, kinds {'block': 948, 'mdm': 5581, 'toward': 166, 'drop': 87}, status converged
+  pair 1 capped on 4.0% of calls; k' mean 1.0; 4% of pairs capped; misses/call 0.20 (receiver 1 a miss on 20%); support 1->610 (max 627); drops 87
+  uncapped-pair-1 calls (6512): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 4.71 [4.43, 5.23]; progress per unit cost vs MDM median 0.21 [0.19, 0.23], >1 on 0%
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.43, progress per unit cost median 0.70 [0.67, 0.72], >1 on 0%
+  time split (s): scan 0.06 | pairs 0.57 cols 14.40 assemble 0.12 guard 0.14 update 0.36 | dry-run single updates 0.12 | step total 16.12 of 17.10
+gisette-l2 k=2 seed=0: 16.2 s, 1919 it, 3816 block calls, kinds {'block': 3768, 'toward': 4, 'drop': 44}, status converged
+  pair 1 capped on 1.8% of calls; k' mean 2.0; 2% of pairs capped; misses/call 0.35 (receiver 1 a miss on 18%); support 1->610 (max 628); drops 44
+  uncapped-pair-1 calls (3748): gain ratio max(dB,d1)/d1 median 1.90 [1.67, 2.21], gmean 2.00, block wins 100%
+    Q_unc median 1.99 [1.77, 2.31]; Q_real 1.99; kappa median 1.04 [1.01, 1.08]
+    cost ratio C_B/C_1 median 7.58 [7.15, 8.23]; progress per unit cost vs MDM median 0.26 [0.21, 0.38], >1 on 10%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.04, p90 0.14, max 0.48; min relative gain (beta) p10 0.60, median 1.00, min 0.112
+    with the fixed per-iteration overhead (0.26 ms/it) in both costs: C_B/C_1 median 1.84, progress per unit cost median 1.02 [0.86, 1.24], >1 on 54%
+  time split (s): scan 0.04 | pairs 0.35 cols 14.24 assemble 0.09 guard 0.25 update 0.46 | dry-run single updates 0.07 | step total 15.70 of 16.23
+gisette-l2 k=2 seed=1: 16.5 s, 1919 it, 3816 block calls, kinds {'block': 3768, 'toward': 4, 'drop': 44}, status converged
+  pair 1 capped on 1.8% of calls; k' mean 2.0; 2% of pairs capped; misses/call 0.35 (receiver 1 a miss on 18%); support 1->610 (max 628); drops 44
+  uncapped-pair-1 calls (3748): gain ratio max(dB,d1)/d1 median 1.90 [1.67, 2.21], gmean 2.00, block wins 100%
+    Q_unc median 1.99 [1.77, 2.31]; Q_real 1.99; kappa median 1.04 [1.01, 1.08]
+    cost ratio C_B/C_1 median 7.57 [7.09, 8.19]; progress per unit cost vs MDM median 0.26 [0.21, 0.38], >1 on 10%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.04, p90 0.14, max 0.48; min relative gain (beta) p10 0.60, median 1.00, min 0.112
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 1.81, progress per unit cost median 1.03 [0.88, 1.25], >1 on 56%
+  time split (s): scan 0.04 | pairs 0.35 cols 14.44 assemble 0.09 guard 0.25 update 0.47 | dry-run single updates 0.07 | step total 15.93 of 16.50
+gisette-l2 k=2 seed=2: 16.2 s, 1919 it, 3816 block calls, kinds {'block': 3768, 'toward': 4, 'drop': 44}, status converged
+  pair 1 capped on 1.8% of calls; k' mean 2.0; 2% of pairs capped; misses/call 0.35 (receiver 1 a miss on 18%); support 1->610 (max 628); drops 44
+  uncapped-pair-1 calls (3748): gain ratio max(dB,d1)/d1 median 1.90 [1.67, 2.21], gmean 2.00, block wins 100%
+    Q_unc median 1.99 [1.77, 2.31]; Q_real 1.99; kappa median 1.04 [1.01, 1.08]
+    cost ratio C_B/C_1 median 7.55 [7.10, 8.16]; progress per unit cost vs MDM median 0.26 [0.21, 0.38], >1 on 10%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.04, p90 0.14, max 0.48; min relative gain (beta) p10 0.60, median 1.00, min 0.112
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.81, progress per unit cost median 1.04 [0.88, 1.25], >1 on 56%
+  time split (s): scan 0.04 | pairs 0.35 cols 14.15 assemble 0.09 guard 0.25 update 0.46 | dry-run single updates 0.07 | step total 15.62 of 16.17
+gisette-l2 k=4 seed=0: 15.9 s, 1119 it, 2178 block calls, kinds {'block': 2077, 'drop': 101}, status converged
+  pair 1 capped on 5.9% of calls; k' mean 4.0; 5% of pairs capped; misses/call 0.63 (receiver 1 a miss on 15%); support 1->611 (max 626); drops 101
+  uncapped-pair-1 calls (2049): gain ratio max(dB,d1)/d1 median 3.31 [2.76, 4.20], gmean 3.65, block wins 100%
+    Q_unc median 3.82 [3.32, 4.81]; Q_real 3.79; kappa median 1.13 [1.07, 1.22]
+    cost ratio C_B/C_1 median 9.49 [8.86, 10.48]; progress per unit cost vs MDM median 0.36 [0.26, 0.54], >1 on 13%
+    theorem assumptions on the 84% of calls with all pairs uncapped: max |cos| median 0.11, p90 0.23, max 0.46; min relative gain (beta) p10 0.39, median 0.76, min 0.098
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 2.03, progress per unit cost median 1.52 [1.11, 2.00], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.21 cols 14.51 assemble 0.07 guard 0.17 update 0.40 | dry-run single updates 0.04 | step total 15.55 of 15.89
+gisette-l2 k=4 seed=1: 15.8 s, 1119 it, 2178 block calls, kinds {'block': 2077, 'drop': 101}, status converged
+  pair 1 capped on 5.9% of calls; k' mean 4.0; 5% of pairs capped; misses/call 0.63 (receiver 1 a miss on 15%); support 1->611 (max 626); drops 101
+  uncapped-pair-1 calls (2049): gain ratio max(dB,d1)/d1 median 3.31 [2.76, 4.20], gmean 3.65, block wins 100%
+    Q_unc median 3.82 [3.32, 4.81]; Q_real 3.79; kappa median 1.13 [1.07, 1.22]
+    cost ratio C_B/C_1 median 9.83 [9.19, 10.61]; progress per unit cost vs MDM median 0.34 [0.26, 0.53], >1 on 12%
+    theorem assumptions on the 84% of calls with all pairs uncapped: max |cos| median 0.11, p90 0.23, max 0.46; min relative gain (beta) p10 0.39, median 0.76, min 0.098
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 2.04, progress per unit cost median 1.52 [1.12, 2.00], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.21 cols 14.44 assemble 0.07 guard 0.18 update 0.37 | dry-run single updates 0.04 | step total 15.47 of 15.81
+gisette-l2 k=4 seed=2: 16.3 s, 1119 it, 2178 block calls, kinds {'block': 2077, 'drop': 101}, status converged
+  pair 1 capped on 5.9% of calls; k' mean 4.0; 5% of pairs capped; misses/call 0.63 (receiver 1 a miss on 15%); support 1->611 (max 626); drops 101
+  uncapped-pair-1 calls (2049): gain ratio max(dB,d1)/d1 median 3.31 [2.76, 4.20], gmean 3.65, block wins 100%
+    Q_unc median 3.82 [3.32, 4.81]; Q_real 3.79; kappa median 1.13 [1.07, 1.22]
+    cost ratio C_B/C_1 median 9.49 [8.89, 10.55]; progress per unit cost vs MDM median 0.35 [0.27, 0.53], >1 on 12%
+    theorem assumptions on the 84% of calls with all pairs uncapped: max |cos| median 0.11, p90 0.23, max 0.46; min relative gain (beta) p10 0.39, median 0.76, min 0.098
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 2.05, progress per unit cost median 1.50 [1.10, 1.98], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.21 cols 14.88 assemble 0.07 guard 0.18 update 0.40 | dry-run single updates 0.04 | step total 15.94 of 16.27
+gisette-l2 k=8 seed=0: 16.4 s, 826 it, 1549 block calls, kinds {'block': 1386, 'drop': 163}, status converged
+  pair 1 capped on 11.6% of calls; k' mean 8.0; 8% of pairs capped; misses/call 0.91 (receiver 1 a miss on 11%); support 1->610 (max 630); drops 163
+  uncapped-pair-1 calls (1369): gain ratio max(dB,d1)/d1 median 5.29 [4.11, 7.91], gmean 5.91, block wins 100%
+    Q_unc median 7.74 [6.24, 11.51]; Q_real 7.54; kappa median 1.39 [1.24, 1.61]
+    cost ratio C_B/C_1 median 13.09 [12.34, 14.94]; progress per unit cost vs MDM median 0.39 [0.26, 0.66], >1 on 15%
+    theorem assumptions on the 61% of calls with all pairs uncapped: max |cos| median 0.20, p90 0.38, max 0.48; min relative gain (beta) p10 0.29, median 0.62, min 0.018
+    with the fixed per-iteration overhead (0.29 ms/it) in both costs: C_B/C_1 median 2.45, progress per unit cost median 1.94 [1.14, 3.03], >1 on 77%
+  time split (s): scan 0.02 | pairs 0.17 cols 15.09 assemble 0.08 guard 0.16 update 0.45 | dry-run single updates 0.03 | step total 16.09 of 16.35
+gisette-l2 k=8 seed=1: 16.4 s, 826 it, 1549 block calls, kinds {'block': 1386, 'drop': 163}, status converged
+  pair 1 capped on 11.6% of calls; k' mean 8.0; 8% of pairs capped; misses/call 0.91 (receiver 1 a miss on 11%); support 1->610 (max 630); drops 163
+  uncapped-pair-1 calls (1369): gain ratio max(dB,d1)/d1 median 5.29 [4.11, 7.91], gmean 5.91, block wins 100%
+    Q_unc median 7.74 [6.24, 11.51]; Q_real 7.54; kappa median 1.39 [1.24, 1.61]
+    cost ratio C_B/C_1 median 12.95 [12.21, 14.46]; progress per unit cost vs MDM median 0.40 [0.27, 0.66], >1 on 15%
+    theorem assumptions on the 61% of calls with all pairs uncapped: max |cos| median 0.20, p90 0.38, max 0.48; min relative gain (beta) p10 0.29, median 0.62, min 0.018
+    with the fixed per-iteration overhead (0.31 ms/it) in both costs: C_B/C_1 median 2.36, progress per unit cost median 2.01 [1.22, 3.16], >1 on 77%
+  time split (s): scan 0.02 | pairs 0.16 cols 15.21 assemble 0.07 guard 0.16 update 0.41 | dry-run single updates 0.03 | step total 16.17 of 16.44
+gisette-l2 k=8 seed=2: 16.0 s, 826 it, 1549 block calls, kinds {'block': 1386, 'drop': 163}, status converged
+  pair 1 capped on 11.6% of calls; k' mean 8.0; 8% of pairs capped; misses/call 0.91 (receiver 1 a miss on 11%); support 1->610 (max 630); drops 163
+  uncapped-pair-1 calls (1369): gain ratio max(dB,d1)/d1 median 5.29 [4.11, 7.91], gmean 5.91, block wins 100%
+    Q_unc median 7.74 [6.24, 11.51]; Q_real 7.54; kappa median 1.39 [1.24, 1.61]
+    cost ratio C_B/C_1 median 13.20 [12.45, 14.66]; progress per unit cost vs MDM median 0.40 [0.27, 0.65], >1 on 14%
+    theorem assumptions on the 61% of calls with all pairs uncapped: max |cos| median 0.20, p90 0.38, max 0.48; min relative gain (beta) p10 0.29, median 0.62, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 2.37, progress per unit cost median 2.00 [1.21, 3.17], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.16 cols 14.76 assemble 0.07 guard 0.15 update 0.40 | dry-run single updates 0.03 | step total 15.69 of 15.96
+gisette-l2 k=16 seed=0: 17.2 s, 833 it, 1506 block calls, kinds {'block': 1245, 'drop': 261}, status converged
+  pair 1 capped on 18.6% of calls; k' mean 15.9; 12% of pairs capped; misses/call 0.97 (receiver 1 a miss on 4%); support 1->609 (max 634); drops 261
+  uncapped-pair-1 calls (1226): gain ratio max(dB,d1)/d1 median 7.27 [5.06, 11.96], gmean 7.73, block wins 100%
+    Q_unc median 15.97 [12.55, 24.37]; Q_real 15.18; kappa median 2.14 [1.78, 2.55]
+    cost ratio C_B/C_1 median 20.16 [19.06, 23.53]; progress per unit cost vs MDM median 0.33 [0.20, 0.57], >1 on 8%
+    theorem assumptions on the 45% of calls with all pairs uncapped: max |cos| median 0.34, p90 0.44, max 0.59; min relative gain (beta) p10 0.24, median 0.51, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 3.18, progress per unit cost median 1.97 [1.18, 3.47], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.17 cols 15.65 assemble 0.12 guard 0.19 update 0.68 | dry-run single updates 0.02 | step total 16.94 of 17.21
+gisette-l2 k=16 seed=1: 16.4 s, 833 it, 1506 block calls, kinds {'block': 1245, 'drop': 261}, status converged
+  pair 1 capped on 18.6% of calls; k' mean 15.9; 12% of pairs capped; misses/call 0.97 (receiver 1 a miss on 4%); support 1->609 (max 634); drops 261
+  uncapped-pair-1 calls (1226): gain ratio max(dB,d1)/d1 median 7.27 [5.06, 11.96], gmean 7.73, block wins 100%
+    Q_unc median 15.97 [12.55, 24.37]; Q_real 15.18; kappa median 2.14 [1.78, 2.55]
+    cost ratio C_B/C_1 median 19.66 [18.67, 22.44]; progress per unit cost vs MDM median 0.33 [0.20, 0.58], >1 on 8%
+    theorem assumptions on the 45% of calls with all pairs uncapped: max |cos| median 0.34, p90 0.44, max 0.59; min relative gain (beta) p10 0.24, median 0.51, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 3.16, progress per unit cost median 2.01 [1.19, 3.45], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.17 cols 14.91 assemble 0.12 guard 0.19 update 0.64 | dry-run single updates 0.02 | step total 16.17 of 16.44
+gisette-l2 k=16 seed=2: 16.8 s, 833 it, 1506 block calls, kinds {'block': 1245, 'drop': 261}, status converged
+  pair 1 capped on 18.6% of calls; k' mean 15.9; 12% of pairs capped; misses/call 0.97 (receiver 1 a miss on 4%); support 1->609 (max 634); drops 261
+  uncapped-pair-1 calls (1226): gain ratio max(dB,d1)/d1 median 7.27 [5.06, 11.96], gmean 7.73, block wins 100%
+    Q_unc median 15.97 [12.55, 24.37]; Q_real 15.18; kappa median 2.14 [1.78, 2.55]
+    cost ratio C_B/C_1 median 19.98 [19.10, 22.63]; progress per unit cost vs MDM median 0.33 [0.20, 0.56], >1 on 7%
+    theorem assumptions on the 45% of calls with all pairs uncapped: max |cos| median 0.34, p90 0.44, max 0.59; min relative gain (beta) p10 0.24, median 0.51, min 0.018
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 3.28, progress per unit cost median 1.92 [1.14, 3.32], >1 on 78%
+  time split (s): scan 0.02 | pairs 0.17 cols 15.33 assemble 0.12 guard 0.19 update 0.64 | dry-run single updates 0.02 | step total 16.58 of 16.84
+gisette-l2 k=32 seed=0: 18.4 s, 821 it, 1357 block calls, kinds {'block': 940, 'mdm': 2, 'drop': 415}, status converged
+  pair 1 capped on 31.4% of calls; k' mean 31.8; 19% of pairs capped; misses/call 1.15 (receiver 1 a miss on 2%); support 1->610 (max 646); drops 415
+  uncapped-pair-1 calls (931): gain ratio max(dB,d1)/d1 median 7.64 [5.14, 11.91], gmean 7.76, block wins 100%
+    Q_unc median 26.67 [21.29, 36.19]; Q_real 25.13; kappa median 3.21 [2.61, 3.98]
+    cost ratio C_B/C_1 median 34.14 [32.45, 39.02]; progress per unit cost vs MDM median 0.20 [0.12, 0.34], >1 on 2%
+    theorem assumptions on the 26% of calls with all pairs uncapped: max |cos| median 0.39, p90 0.44, max 0.47; min relative gain (beta) p10 0.18, median 0.37, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 4.79, progress per unit cost median 1.41 [0.79, 2.33], >1 on 66%
+  time split (s): scan 0.02 | pairs 0.18 cols 16.43 assemble 0.22 guard 0.24 update 0.89 | dry-run single updates 0.02 | step total 18.11 of 18.38
+gisette-l2 k=32 seed=1: 19.5 s, 821 it, 1357 block calls, kinds {'block': 940, 'mdm': 2, 'drop': 415}, status converged
+  pair 1 capped on 31.4% of calls; k' mean 31.8; 19% of pairs capped; misses/call 1.15 (receiver 1 a miss on 2%); support 1->610 (max 646); drops 415
+  uncapped-pair-1 calls (931): gain ratio max(dB,d1)/d1 median 7.64 [5.14, 11.91], gmean 7.76, block wins 100%
+    Q_unc median 26.67 [21.29, 36.19]; Q_real 25.13; kappa median 3.21 [2.61, 3.98]
+    cost ratio C_B/C_1 median 35.77 [33.49, 41.99]; progress per unit cost vs MDM median 0.19 [0.12, 0.32], >1 on 2%
+    theorem assumptions on the 26% of calls with all pairs uncapped: max |cos| median 0.39, p90 0.44, max 0.47; min relative gain (beta) p10 0.18, median 0.37, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 5.02, progress per unit cost median 1.34 [0.79, 2.21], >1 on 65%
+  time split (s): scan 0.02 | pairs 0.18 cols 17.50 assemble 0.22 guard 0.24 update 0.96 | dry-run single updates 0.02 | step total 19.23 of 19.50
+gisette-l2 k=32 seed=2: 18.4 s, 821 it, 1357 block calls, kinds {'block': 940, 'mdm': 2, 'drop': 415}, status converged
+  pair 1 capped on 31.4% of calls; k' mean 31.8; 19% of pairs capped; misses/call 1.15 (receiver 1 a miss on 2%); support 1->610 (max 646); drops 415
+  uncapped-pair-1 calls (931): gain ratio max(dB,d1)/d1 median 7.64 [5.14, 11.91], gmean 7.76, block wins 100%
+    Q_unc median 26.67 [21.29, 36.19]; Q_real 25.13; kappa median 3.21 [2.61, 3.98]
+    cost ratio C_B/C_1 median 34.01 [32.55, 39.83]; progress per unit cost vs MDM median 0.20 [0.12, 0.33], >1 on 2%
+    theorem assumptions on the 26% of calls with all pairs uncapped: max |cos| median 0.39, p90 0.44, max 0.47; min relative gain (beta) p10 0.18, median 0.37, min 0.018
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 4.90, progress per unit cost median 1.35 [0.81, 2.24], >1 on 66%
+  time split (s): scan 0.02 | pairs 0.18 cols 16.39 assemble 0.22 guard 0.25 update 0.94 | dry-run single updates 0.02 | step total 18.13 of 18.40
+ijcnn1-kl2 k=1 seed=0: 8.4 s, 6101 it, 12191 block calls, kinds {'block': 10636, 'mdm': 1541, 'drop': 14}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.38 (receiver 1 a miss on 38%); support 1->2180 (max 2388); drops 14
+  uncapped-pair-1 calls (11913): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 6.37 [2.24, 6.94]; progress per unit cost vs MDM median 0.16 [0.14, 0.45], >1 on 0%
+    with the fixed per-iteration overhead (0.44 ms/it) in both costs: C_B/C_1 median 1.48, progress per unit cost median 0.68 [0.66, 0.72], >1 on 0%
+  time split (s): scan 0.13 | pairs 1.84 cols 0.87 assemble 0.18 guard 0.18 update 0.80 | dry-run single updates 0.24 | step total 5.58 of 8.41
+ijcnn1-kl2 k=1 seed=1: 8.1 s, 6141 it, 12273 block calls, kinds {'block': 10683, 'mdm': 1577, 'drop': 13}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.37 (receiver 1 a miss on 37%); support 1->2090 (max 2393); drops 13
+  uncapped-pair-1 calls (12008): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 6.25 [2.27, 6.83]; progress per unit cost vs MDM median 0.16 [0.15, 0.44], >1 on 0%
+    with the fixed per-iteration overhead (0.43 ms/it) in both costs: C_B/C_1 median 1.47, progress per unit cost median 0.68 [0.66, 0.72], >1 on 0%
+  time split (s): scan 0.13 | pairs 1.74 cols 0.84 assemble 0.18 guard 0.18 update 0.83 | dry-run single updates 0.24 | step total 5.39 of 8.14
+ijcnn1-kl2 k=1 seed=2: 7.9 s, 5968 it, 11928 block calls, kinds {'mdm': 1460, 'block': 10453, 'drop': 15}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.37 (receiver 1 a miss on 37%); support 1->2102 (max 2336); drops 15
+  uncapped-pair-1 calls (11726): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 6.37 [2.27, 6.92]; progress per unit cost vs MDM median 0.16 [0.14, 0.44], >1 on 0%
+    with the fixed per-iteration overhead (0.42 ms/it) in both costs: C_B/C_1 median 1.49, progress per unit cost median 0.67 [0.65, 0.72], >1 on 0%
+  time split (s): scan 0.12 | pairs 1.72 cols 0.82 assemble 0.18 guard 0.18 update 0.80 | dry-run single updates 0.23 | step total 5.22 of 7.85
+ijcnn1-kl2 k=2 seed=0: 6.0 s, 3650 it, 7288 block calls, kinds {'block': 7272, 'drop': 16}, status converged
+  pair 1 capped on 0.3% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.63 (receiver 1 a miss on 31%); support 1->2181 (max 2389); drops 16
+  uncapped-pair-1 calls (7268): gain ratio max(dB,d1)/d1 median 1.55 [1.44, 1.66], gmean 1.56, block wins 100%
+    Q_unc median 1.95 [1.90, 1.99]; Q_real 1.95; kappa median 1.25 [1.18, 1.34]
+    cost ratio C_B/C_1 median 7.87 [3.68, 8.30]; progress per unit cost vs MDM median 0.20 [0.18, 0.42], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.39, max 0.48; min relative gain (beta) p10 0.86, median 0.95, min 0.216
+    with the fixed per-iteration overhead (0.46 ms/it) in both costs: C_B/C_1 median 1.63, progress per unit cost median 0.94 [0.87, 1.02], >1 on 30%
+  time split (s): scan 0.08 | pairs 1.12 cols 0.83 assemble 0.14 guard 0.34 update 0.76 | dry-run single updates 0.15 | step total 4.21 of 5.95
+ijcnn1-kl2 k=2 seed=1: 5.8 s, 3634 it, 7261 block calls, kinds {'block': 7248, 'drop': 13}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.62 (receiver 1 a miss on 31%); support 1->2090 (max 2393); drops 13
+  uncapped-pair-1 calls (7244): gain ratio max(dB,d1)/d1 median 1.55 [1.44, 1.66], gmean 1.56, block wins 100%
+    Q_unc median 1.95 [1.90, 1.98]; Q_real 1.95; kappa median 1.25 [1.18, 1.34]
+    cost ratio C_B/C_1 median 7.84 [3.71, 8.35]; progress per unit cost vs MDM median 0.20 [0.18, 0.41], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.38, max 0.48; min relative gain (beta) p10 0.86, median 0.95, min 0.255
+    with the fixed per-iteration overhead (0.45 ms/it) in both costs: C_B/C_1 median 1.63, progress per unit cost median 0.93 [0.87, 1.01], >1 on 29%
+  time split (s): scan 0.08 | pairs 1.08 cols 0.78 assemble 0.14 guard 0.34 update 0.74 | dry-run single updates 0.15 | step total 4.05 of 5.75
+ijcnn1-kl2 k=2 seed=2: 5.6 s, 3589 it, 7170 block calls, kinds {'mdm': 1, 'block': 7153, 'drop': 16}, status converged
+  pair 1 capped on 0.3% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.62 (receiver 1 a miss on 31%); support 1->2104 (max 2337); drops 16
+  uncapped-pair-1 calls (7151): gain ratio max(dB,d1)/d1 median 1.54 [1.44, 1.66], gmean 1.56, block wins 100%
+    Q_unc median 1.95 [1.90, 1.98]; Q_real 1.95; kappa median 1.25 [1.18, 1.34]
+    cost ratio C_B/C_1 median 7.98 [3.70, 8.42]; progress per unit cost vs MDM median 0.20 [0.18, 0.41], >1 on 0%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.39, max 0.49; min relative gain (beta) p10 0.86, median 0.95, min 0.234
+    with the fixed per-iteration overhead (0.42 ms/it) in both costs: C_B/C_1 median 1.66, progress per unit cost median 0.92 [0.86, 0.99], >1 on 24%
+  time split (s): scan 0.07 | pairs 1.05 cols 0.78 assemble 0.14 guard 0.33 update 0.74 | dry-run single updates 0.14 | step total 3.96 of 5.56
+ijcnn1-kl2 k=4 seed=0: 4.5 s, 2416 it, 4810 block calls, kinds {'block': 4782, 'drop': 28}, status converged
+  pair 1 capped on 0.7% of calls; k' mean 4.0; 1% of pairs capped; misses/call 0.95 (receiver 1 a miss on 24%); support 1->2181 (max 2388); drops 28
+  uncapped-pair-1 calls (4777): gain ratio max(dB,d1)/d1 median 2.10 [1.87, 2.38], gmean 2.14, block wins 100%
+    Q_unc median 3.77 [3.66, 3.88]; Q_real 3.77; kappa median 1.78 [1.60, 2.00]
+    cost ratio C_B/C_1 median 9.39 [7.72, 9.90]; progress per unit cost vs MDM median 0.23 [0.19, 0.31], >1 on 0%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.43, max 0.48; min relative gain (beta) p10 0.80, median 0.89, min 0.130
+    with the fixed per-iteration overhead (0.47 ms/it) in both costs: C_B/C_1 median 1.73, progress per unit cost median 1.13 [1.00, 1.33], >1 on 76%
+  time split (s): scan 0.05 | pairs 0.73 cols 0.76 assemble 0.13 guard 0.25 update 0.76 | dry-run single updates 0.10 | step total 3.29 of 4.47
+ijcnn1-kl2 k=4 seed=1: 4.4 s, 2378 it, 4746 block calls, kinds {'block': 4724, 'drop': 22}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 4.0; 0% of pairs capped; misses/call 0.95 (receiver 1 a miss on 24%); support 1->2090 (max 2393); drops 22
+  uncapped-pair-1 calls (4722): gain ratio max(dB,d1)/d1 median 2.10 [1.88, 2.38], gmean 2.15, block wins 100%
+    Q_unc median 3.77 [3.66, 3.88]; Q_real 3.77; kappa median 1.78 [1.59, 2.00]
+    cost ratio C_B/C_1 median 9.34 [7.07, 9.85]; progress per unit cost vs MDM median 0.23 [0.19, 0.32], >1 on 0%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.43, max 0.48; min relative gain (beta) p10 0.80, median 0.89, min 0.151
+    with the fixed per-iteration overhead (0.45 ms/it) in both costs: C_B/C_1 median 1.76, progress per unit cost median 1.12 [0.98, 1.31], >1 on 73%
+  time split (s): scan 0.05 | pairs 0.72 cols 0.75 assemble 0.13 guard 0.25 update 0.76 | dry-run single updates 0.09 | step total 3.25 of 4.37
+ijcnn1-kl2 k=4 seed=2: 4.2 s, 2293 it, 4579 block calls, kinds {'mdm': 1, 'block': 4554, 'drop': 24}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 4.0; 0% of pairs capped; misses/call 0.97 (receiver 1 a miss on 24%); support 1->2103 (max 2337); drops 24
+  uncapped-pair-1 calls (4555): gain ratio max(dB,d1)/d1 median 2.10 [1.87, 2.37], gmean 2.15, block wins 100%
+    Q_unc median 3.78 [3.66, 3.88]; Q_real 3.78; kappa median 1.78 [1.60, 2.00]
+    cost ratio C_B/C_1 median 9.30 [6.95, 9.86]; progress per unit cost vs MDM median 0.24 [0.20, 0.32], >1 on 0%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.43, max 0.49; min relative gain (beta) p10 0.80, median 0.89, min 0.175
+    with the fixed per-iteration overhead (0.45 ms/it) in both costs: C_B/C_1 median 1.77, progress per unit cost median 1.11 [0.97, 1.30], >1 on 70%
+  time split (s): scan 0.05 | pairs 0.70 cols 0.74 assemble 0.12 guard 0.24 update 0.74 | dry-run single updates 0.09 | step total 3.17 of 4.25
+ijcnn1-kl2 k=8 seed=0: 4.0 s, 1741 it, 3461 block calls, kinds {'block': 3419, 'drop': 42}, status converged
+  pair 1 capped on 1.4% of calls; k' mean 8.0; 1% of pairs capped; misses/call 1.33 (receiver 1 a miss on 16%); support 1->2181 (max 2389); drops 42
+  uncapped-pair-1 calls (3414): gain ratio max(dB,d1)/d1 median 2.50 [2.19, 2.94], gmean 2.60, block wins 100%
+    Q_unc median 7.30 [7.04, 7.54]; Q_real 7.29; kappa median 2.85 [2.47, 3.29]
+    cost ratio C_B/C_1 median 12.04 [11.43, 12.77]; progress per unit cost vs MDM median 0.21 [0.17, 0.26], >1 on 0%
+    theorem assumptions on the 92% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.45, max 0.49; min relative gain (beta) p10 0.75, median 0.84, min 0.044
+    with the fixed per-iteration overhead (0.49 ms/it) in both costs: C_B/C_1 median 1.93, progress per unit cost median 1.19 [1.01, 1.46], >1 on 76%
+  time split (s): scan 0.04 | pairs 0.57 cols 0.78 assemble 0.14 guard 0.22 update 0.89 | dry-run single updates 0.07 | step total 3.11 of 4.00
+ijcnn1-kl2 k=8 seed=1: 3.9 s, 1708 it, 3398 block calls, kinds {'block': 3357, 'drop': 41}, status converged
+  pair 1 capped on 1.3% of calls; k' mean 8.0; 1% of pairs capped; misses/call 1.33 (receiver 1 a miss on 16%); support 1->2090 (max 2392); drops 41
+  uncapped-pair-1 calls (3355): gain ratio max(dB,d1)/d1 median 2.50 [2.19, 2.94], gmean 2.60, block wins 100%
+    Q_unc median 7.31 [7.04, 7.55]; Q_real 7.30; kappa median 2.86 [2.48, 3.28]
+    cost ratio C_B/C_1 median 11.96 [11.28, 12.68]; progress per unit cost vs MDM median 0.21 [0.17, 0.26], >1 on 0%
+    theorem assumptions on the 93% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.45, max 0.49; min relative gain (beta) p10 0.75, median 0.84, min 0.059
+    with the fixed per-iteration overhead (0.49 ms/it) in both costs: C_B/C_1 median 1.93, progress per unit cost median 1.19 [1.02, 1.47], >1 on 77%
+  time split (s): scan 0.04 | pairs 0.55 cols 0.76 assemble 0.14 guard 0.21 update 0.86 | dry-run single updates 0.07 | step total 3.01 of 3.89
+ijcnn1-kl2 k=8 seed=2: 3.8 s, 1623 it, 3228 block calls, kinds {'mdm': 1, 'block': 3177, 'drop': 50}, status converged
+  pair 1 capped on 1.7% of calls; k' mean 8.0; 2% of pairs capped; misses/call 1.39 (receiver 1 a miss on 17%); support 1->2103 (max 2336); drops 50
+  uncapped-pair-1 calls (3173): gain ratio max(dB,d1)/d1 median 2.53 [2.19, 2.94], gmean 2.60, block wins 100%
+    Q_unc median 7.28 [7.01, 7.52]; Q_real 7.27; kappa median 2.82 [2.45, 3.26]
+    cost ratio C_B/C_1 median 11.87 [11.25, 12.64]; progress per unit cost vs MDM median 0.21 [0.17, 0.27], >1 on 0%
+    theorem assumptions on the 90% of calls with all pairs uncapped: max |cos| median 0.41, p90 0.45, max 0.49; min relative gain (beta) p10 0.74, median 0.83, min 0.055
+    with the fixed per-iteration overhead (0.49 ms/it) in both costs: C_B/C_1 median 1.94, progress per unit cost median 1.20 [1.00, 1.47], >1 on 75%
+  time split (s): scan 0.04 | pairs 0.52 cols 0.77 assemble 0.14 guard 0.21 update 0.84 | dry-run single updates 0.07 | step total 2.93 of 3.77
+ijcnn1-kl2 k=16 seed=0: 4.0 s, 1375 it, 2707 block calls, kinds {'block': 2622, 'mdm': 1, 'drop': 84}, status converged
+  pair 1 capped on 3.4% of calls; k' mean 16.0; 3% of pairs capped; misses/call 1.72 (receiver 1 a miss on 11%); support 1->2179 (max 2391); drops 84
+  uncapped-pair-1 calls (2616): gain ratio max(dB,d1)/d1 median 2.77 [2.43, 3.24], gmean 2.87, block wins 100%
+    Q_unc median 14.05 [13.42, 14.60]; Q_real 13.99; kappa median 4.88 [4.24, 5.67]
+    cost ratio C_B/C_1 median 17.18 [16.53, 19.07]; progress per unit cost vs MDM median 0.16 [0.13, 0.19], >1 on 0%
+    theorem assumptions on the 77% of calls with all pairs uncapped: max |cos| median 0.43, p90 0.46, max 0.49; min relative gain (beta) p10 0.69, median 0.79, min 0.002
+    with the fixed per-iteration overhead (0.49 ms/it) in both costs: C_B/C_1 median 2.38, progress per unit cost median 1.07 [0.91, 1.32], >1 on 63%
+  time split (s): scan 0.03 | pairs 0.48 cols 0.84 assemble 0.20 guard 0.23 update 1.14 | dry-run single updates 0.06 | step total 3.31 of 4.02
+ijcnn1-kl2 k=16 seed=1: 4.1 s, 1385 it, 2743 block calls, kinds {'block': 2664, 'mdm': 2, 'drop': 77}, status converged
+  pair 1 capped on 2.9% of calls; k' mean 16.0; 3% of pairs capped; misses/call 1.66 (receiver 1 a miss on 10%); support 1->2090 (max 2393); drops 77
+  uncapped-pair-1 calls (2663): gain ratio max(dB,d1)/d1 median 2.73 [2.39, 3.24], gmean 2.85, block wins 100%
+    Q_unc median 14.22 [13.58, 14.70]; Q_real 14.14; kappa median 4.99 [4.26, 5.79]
+    cost ratio C_B/C_1 median 16.90 [16.25, 18.95]; progress per unit cost vs MDM median 0.16 [0.13, 0.20], >1 on 0%
+    theorem assumptions on the 76% of calls with all pairs uncapped: max |cos| median 0.42, p90 0.46, max 0.49; min relative gain (beta) p10 0.70, median 0.80, min 0.005
+    with the fixed per-iteration overhead (0.48 ms/it) in both costs: C_B/C_1 median 2.40, progress per unit cost median 1.06 [0.90, 1.32], >1 on 59%
+  time split (s): scan 0.03 | pairs 0.49 cols 0.87 assemble 0.20 guard 0.24 update 1.18 | dry-run single updates 0.06 | step total 3.40 of 4.10
+ijcnn1-kl2 k=16 seed=2: 3.8 s, 1360 it, 2657 block calls, kinds {'mdm': 2, 'block': 2531, 'drop': 124}, status converged
+  pair 1 capped on 4.9% of calls; k' mean 16.0; 4% of pairs capped; misses/call 1.71 (receiver 1 a miss on 10%); support 1->2103 (max 2337); drops 124
+  uncapped-pair-1 calls (2527): gain ratio max(dB,d1)/d1 median 2.76 [2.43, 3.26], gmean 2.87, block wins 100%
+    Q_unc median 14.11 [13.45, 14.62]; Q_real 14.03; kappa median 4.88 [4.18, 5.65]
+    cost ratio C_B/C_1 median 16.99 [16.33, 18.96]; progress per unit cost vs MDM median 0.16 [0.13, 0.20], >1 on 0%
+    theorem assumptions on the 69% of calls with all pairs uncapped: max |cos| median 0.42, p90 0.46, max 0.49; min relative gain (beta) p10 0.69, median 0.79, min 0.003
+    with the fixed per-iteration overhead (0.49 ms/it) in both costs: C_B/C_1 median 2.36, progress per unit cost median 1.10 [0.93, 1.35], >1 on 64%
+  time split (s): scan 0.03 | pairs 0.45 cols 0.79 assemble 0.19 guard 0.24 update 1.08 | dry-run single updates 0.05 | step total 3.13 of 3.83
+ijcnn1-kl2 k=32 seed=0: 5.0 s, 1273 it, 2454 block calls, kinds {'block': 2285, 'mdm': 3, 'drop': 166}, status converged
+  pair 1 capped on 6.8% of calls; k' mean 31.9; 7% of pairs capped; misses/call 1.93 (receiver 1 a miss on 4%); support 1->2181 (max 2389); drops 166
+  uncapped-pair-1 calls (2287): gain ratio max(dB,d1)/d1 median 2.97 [2.63, 3.41], gmean 3.02, block wins 100%
+    Q_unc median 27.03 [25.06, 28.32]; Q_real 26.69; kappa median 8.51 [7.38, 9.94]
+    cost ratio C_B/C_1 median 26.51 [25.47, 29.51]; progress per unit cost vs MDM median 0.11 [0.09, 0.13], >1 on 0%
+    theorem assumptions on the 57% of calls with all pairs uncapped: max |cos| median 0.44, p90 0.47, max 0.48; min relative gain (beta) p10 0.59, median 0.75, min 0.002
+    with the fixed per-iteration overhead (0.51 ms/it) in both costs: C_B/C_1 median 3.20, progress per unit cost median 0.89 [0.77, 1.05], >1 on 30%
+  time split (s): scan 0.03 | pairs 0.50 cols 0.93 assemble 0.38 guard 0.32 update 1.73 | dry-run single updates 0.05 | step total 4.29 of 4.97
+ijcnn1-kl2 k=32 seed=1: 4.8 s, 1287 it, 2437 block calls, kinds {'block': 2228, 'mdm': 4, 'drop': 205}, status converged
+  pair 1 capped on 8.6% of calls; k' mean 31.9; 9% of pairs capped; misses/call 1.93 (receiver 1 a miss on 4%); support 1->2090 (max 2395); drops 205
+  uncapped-pair-1 calls (2227): gain ratio max(dB,d1)/d1 median 2.94 [2.57, 3.44], gmean 3.02, block wins 100%
+    Q_unc median 27.05 [25.02, 28.38]; Q_real 26.73; kappa median 8.58 [7.31, 10.04]
+    cost ratio C_B/C_1 median 26.01 [25.00, 28.50]; progress per unit cost vs MDM median 0.11 [0.09, 0.13], >1 on 0%
+    theorem assumptions on the 48% of calls with all pairs uncapped: max |cos| median 0.44, p90 0.46, max 0.49; min relative gain (beta) p10 0.59, median 0.75, min 0.005
+    with the fixed per-iteration overhead (0.50 ms/it) in both costs: C_B/C_1 median 3.23, progress per unit cost median 0.88 [0.76, 1.05], >1 on 32%
+  time split (s): scan 0.03 | pairs 0.50 cols 0.96 assemble 0.38 guard 0.33 update 1.52 | dry-run single updates 0.05 | step total 4.17 of 4.85
+ijcnn1-kl2 k=32 seed=2: 5.2 s, 1311 it, 2466 block calls, kinds {'mdm': 5, 'block': 2194, 'drop': 267}, status converged
+  pair 1 capped on 10.9% of calls; k' mean 31.9; 10% of pairs capped; misses/call 1.91 (receiver 1 a miss on 4%); support 1->2104 (max 2337); drops 267
+  uncapped-pair-1 calls (2196): gain ratio max(dB,d1)/d1 median 2.94 [2.60, 3.43], gmean 3.00, block wins 100%
+    Q_unc median 26.67 [24.42, 28.17]; Q_real 26.19; kappa median 8.53 [7.25, 9.77]
+    cost ratio C_B/C_1 median 26.70 [25.36, 30.10]; progress per unit cost vs MDM median 0.11 [0.09, 0.13], >1 on 0%
+    theorem assumptions on the 47% of calls with all pairs uncapped: max |cos| median 0.44, p90 0.47, max 0.49; min relative gain (beta) p10 0.54, median 0.73, min 0.003
+    with the fixed per-iteration overhead (0.53 ms/it) in both costs: C_B/C_1 median 3.19, progress per unit cost median 0.90 [0.76, 1.04], >1 on 32%
+  time split (s): scan 0.03 | pairs 0.54 cols 0.93 assemble 0.40 guard 0.36 update 1.70 | dry-run single updates 0.05 | step total 4.44 of 5.17
+w8a-kl2 k=1 seed=0: 6.5 s, 4360 it, 8707 block calls, kinds {'block': 7603, 'mdm': 1066, 'toward': 26, 'drop': 12}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 1.0; 1% of pairs capped; misses/call 0.42 (receiver 1 a miss on 42%); support 1->1388 (max 2252); drops 12
+  uncapped-pair-1 calls (8487): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 5.89 [1.37, 6.86]; progress per unit cost vs MDM median 0.17 [0.15, 0.73], >1 on 0%
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 1.57, progress per unit cost median 0.64 [0.59, 0.80], >1 on 0%
+  time split (s): scan 0.08 | pairs 1.07 cols 2.30 assemble 0.14 guard 0.14 update 0.57 | dry-run single updates 0.15 | step total 5.25 of 6.54
+w8a-kl2 k=1 seed=1: 6.5 s, 4171 it, 8327 block calls, kinds {'block': 7403, 'mdm': 894, 'toward': 16, 'drop': 14}, status converged
+  pair 1 capped on 0.4% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.42 (receiver 1 a miss on 42%); support 1->1348 (max 2164); drops 14
+  uncapped-pair-1 calls (8173): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 5.86 [1.33, 6.86]; progress per unit cost vs MDM median 0.17 [0.15, 0.75], >1 on 0%
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.58, progress per unit cost median 0.63 [0.59, 0.81], >1 on 0%
+  time split (s): scan 0.08 | pairs 1.02 cols 2.51 assemble 0.13 guard 0.14 update 0.55 | dry-run single updates 0.14 | step total 5.33 of 6.51
+w8a-kl2 k=1 seed=2: 6.0 s, 4214 it, 8418 block calls, kinds {'block': 7364, 'mdm': 1035, 'drop': 8, 'toward': 11}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.42 (receiver 1 a miss on 42%); support 1->1375 (max 2183); drops 8
+  uncapped-pair-1 calls (8234): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 5.95 [1.42, 6.98]; progress per unit cost vs MDM median 0.17 [0.14, 0.70], >1 on 0%
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.58, progress per unit cost median 0.63 [0.59, 0.78], >1 on 0%
+  time split (s): scan 0.08 | pairs 1.03 cols 1.94 assemble 0.13 guard 0.13 update 0.54 | dry-run single updates 0.14 | step total 4.75 of 5.97
+w8a-kl2 k=2 seed=0: 4.9 s, 2238 it, 4472 block calls, kinds {'block': 4469, 'drop': 2, 'mdm': 1}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.81 (receiver 1 a miss on 41%); support 1->1388 (max 2251); drops 2
+  uncapped-pair-1 calls (4468): gain ratio max(dB,d1)/d1 median 1.62 [1.57, 1.81], gmean 1.67, block wins 100%
+    Q_unc median 1.97 [1.90, 2.00]; Q_real 1.97; kappa median 1.19 [1.07, 1.25]
+    cost ratio C_B/C_1 median 7.50 [2.47, 8.69]; progress per unit cost vs MDM median 0.23 [0.19, 0.66], >1 on 5%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.20, p90 0.33, max 0.50; min relative gain (beta) p10 0.81, median 0.97, min 0.106
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 1.94, progress per unit cost median 0.85 [0.78, 0.94], >1 on 17%
+  time split (s): scan 0.05 | pairs 0.65 cols 2.13 assemble 0.10 guard 0.26 update 0.46 | dry-run single updates 0.08 | step total 4.21 of 4.88
+w8a-kl2 k=2 seed=1: 4.7 s, 2156 it, 4308 block calls, kinds {'block': 4304, 'drop': 4}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.82 (receiver 1 a miss on 41%); support 1->1348 (max 2162); drops 4
+  uncapped-pair-1 calls (4301): gain ratio max(dB,d1)/d1 median 1.62 [1.57, 1.81], gmean 1.68, block wins 100%
+    Q_unc median 1.97 [1.90, 2.00]; Q_real 1.97; kappa median 1.19 [1.07, 1.25]
+    cost ratio C_B/C_1 median 7.34 [2.44, 8.46]; progress per unit cost vs MDM median 0.23 [0.19, 0.67], >1 on 5%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.19, p90 0.31, max 0.50; min relative gain (beta) p10 0.81, median 0.97, min 0.186
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.94, progress per unit cost median 0.85 [0.78, 0.94], >1 on 16%
+  time split (s): scan 0.04 | pairs 0.59 cols 2.12 assemble 0.09 guard 0.25 update 0.44 | dry-run single updates 0.08 | step total 4.05 of 4.67
+w8a-kl2 k=2 seed=2: 4.7 s, 2193 it, 4379 block calls, kinds {'block': 4373, 'mdm': 1, 'drop': 5}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.82 (receiver 1 a miss on 41%); support 1->1375 (max 2183); drops 5
+  uncapped-pair-1 calls (4371): gain ratio max(dB,d1)/d1 median 1.62 [1.56, 1.80], gmean 1.67, block wins 100%
+    Q_unc median 1.97 [1.90, 2.00]; Q_real 1.97; kappa median 1.19 [1.06, 1.25]
+    cost ratio C_B/C_1 median 7.54 [2.45, 8.54]; progress per unit cost vs MDM median 0.23 [0.19, 0.66], >1 on 5%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.19, p90 0.35, max 0.50; min relative gain (beta) p10 0.81, median 0.97, min 0.181
+    with the fixed per-iteration overhead (0.27 ms/it) in both costs: C_B/C_1 median 1.95, progress per unit cost median 0.84 [0.78, 0.92], >1 on 16%
+  time split (s): scan 0.04 | pairs 0.60 cols 2.07 assemble 0.10 guard 0.25 update 0.45 | dry-run single updates 0.08 | step total 4.03 of 4.65
+w8a-kl2 k=4 seed=0: 3.5 s, 1315 it, 2627 block calls, kinds {'block': 2621, 'drop': 6}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 4.0; 1% of pairs capped; misses/call 1.39 (receiver 1 a miss on 34%); support 1->1388 (max 2251); drops 6
+  uncapped-pair-1 calls (2614): gain ratio max(dB,d1)/d1 median 2.34 [2.13, 2.92], gmean 2.48, block wins 100%
+    Q_unc median 3.84 [3.63, 3.97]; Q_real 3.84; kappa median 1.61 [1.27, 1.75]
+    cost ratio C_B/C_1 median 8.94 [4.30, 10.13]; progress per unit cost vs MDM median 0.28 [0.22, 0.52], >1 on 6%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.49, max 0.50; min relative gain (beta) p10 0.72, median 0.91, min 0.021
+    with the fixed per-iteration overhead (0.31 ms/it) in both costs: C_B/C_1 median 2.07, progress per unit cost median 1.08 [0.79, 1.27], >1 on 57%
+  time split (s): scan 0.03 | pairs 0.38 cols 1.74 assemble 0.08 guard 0.17 update 0.40 | dry-run single updates 0.05 | step total 3.12 of 3.55
+w8a-kl2 k=4 seed=1: 3.4 s, 1278 it, 2549 block calls, kinds {'block': 2541, 'drop': 8}, status converged
+  pair 1 capped on 0.6% of calls; k' mean 4.0; 1% of pairs capped; misses/call 1.38 (receiver 1 a miss on 35%); support 1->1348 (max 2164); drops 8
+  uncapped-pair-1 calls (2534): gain ratio max(dB,d1)/d1 median 2.36 [2.15, 2.94], gmean 2.52, block wins 100%
+    Q_unc median 3.85 [3.64, 3.98]; Q_real 3.85; kappa median 1.59 [1.27, 1.74]
+    cost ratio C_B/C_1 median 8.98 [4.29, 10.00]; progress per unit cost vs MDM median 0.28 [0.22, 0.54], >1 on 6%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.49, max 0.50; min relative gain (beta) p10 0.71, median 0.91, min 0.019
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 2.14, progress per unit cost median 1.04 [0.78, 1.22], >1 on 55%
+  time split (s): scan 0.03 | pairs 0.36 cols 1.73 assemble 0.08 guard 0.16 update 0.39 | dry-run single updates 0.05 | step total 3.06 of 3.44
+w8a-kl2 k=4 seed=2: 3.6 s, 1295 it, 2579 block calls, kinds {'block': 2564, 'drop': 15}, status converged
+  pair 1 capped on 0.8% of calls; k' mean 4.0; 1% of pairs capped; misses/call 1.38 (receiver 1 a miss on 34%); support 1->1375 (max 2183); drops 15
+  uncapped-pair-1 calls (2559): gain ratio max(dB,d1)/d1 median 2.33 [2.11, 2.96], gmean 2.48, block wins 100%
+    Q_unc median 3.84 [3.65, 3.97]; Q_real 3.84; kappa median 1.60 [1.26, 1.75]
+    cost ratio C_B/C_1 median 8.90 [4.27, 10.05]; progress per unit cost vs MDM median 0.28 [0.22, 0.51], >1 on 6%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.49, max 0.50; min relative gain (beta) p10 0.71, median 0.90, min 0.001
+    with the fixed per-iteration overhead (0.28 ms/it) in both costs: C_B/C_1 median 2.15, progress per unit cost median 1.04 [0.76, 1.23], >1 on 54%
+  time split (s): scan 0.03 | pairs 0.38 cols 1.79 assemble 0.08 guard 0.17 update 0.40 | dry-run single updates 0.05 | step total 3.17 of 3.56
+w8a-kl2 k=8 seed=0: 2.9 s, 818 it, 1615 block calls, kinds {'block': 1581, 'mdm': 1, 'drop': 33}, status converged
+  pair 1 capped on 2.9% of calls; k' mean 8.0; 4% of pairs capped; misses/call 2.27 (receiver 1 a miss on 27%); support 1->1388 (max 2254); drops 33
+  uncapped-pair-1 calls (1568): gain ratio max(dB,d1)/d1 median 3.09 [2.78, 4.57], gmean 3.55, block wins 100%
+    Q_unc median 7.43 [6.82, 7.84]; Q_real 7.40; kappa median 2.23 [1.49, 2.68]
+    cost ratio C_B/C_1 median 11.72 [7.47, 12.85]; progress per unit cost vs MDM median 0.27 [0.22, 0.45], >1 on 7%
+    theorem assumptions on the 88% of calls with all pairs uncapped: max |cos| median 0.25, p90 0.49, max 0.50; min relative gain (beta) p10 0.59, median 0.84, min 0.016
+    with the fixed per-iteration overhead (0.33 ms/it) in both costs: C_B/C_1 median 2.28, progress per unit cost median 1.29 [0.77, 1.64], >1 on 68%
+  time split (s): scan 0.02 | pairs 0.25 cols 1.60 assemble 0.07 guard 0.13 update 0.28 | dry-run single updates 0.03 | step total 2.57 of 2.86
+w8a-kl2 k=8 seed=1: 2.8 s, 773 it, 1532 block calls, kinds {'block': 1510, 'drop': 22}, status converged
+  pair 1 capped on 3.5% of calls; k' mean 8.0; 5% of pairs capped; misses/call 2.30 (receiver 1 a miss on 29%); support 1->2169 (max 2169); drops 22
+  uncapped-pair-1 calls (1479): gain ratio max(dB,d1)/d1 median 3.18 [2.78, 4.46], gmean 3.55, block wins 100%
+    Q_unc median 7.38 [6.77, 7.82]; Q_real 7.35; kappa median 2.22 [1.55, 2.62]
+    cost ratio C_B/C_1 median 11.53 [7.31, 12.97]; progress per unit cost vs MDM median 0.29 [0.22, 0.46], >1 on 6%
+    theorem assumptions on the 86% of calls with all pairs uncapped: max |cos| median 0.26, p90 0.49, max 0.50; min relative gain (beta) p10 0.63, median 0.83, min 0.017
+    with the fixed per-iteration overhead (0.30 ms/it) in both costs: C_B/C_1 median 2.41, progress per unit cost median 1.23 [0.74, 1.60], >1 on 64%
+  time split (s): scan 0.02 | pairs 0.23 cols 1.60 assemble 0.07 guard 0.12 update 0.36 | dry-run single updates 0.03 | step total 2.60 of 2.84
+w8a-kl2 k=8 seed=2: 3.0 s, 818 it, 1620 block calls, kinds {'block': 1598, 'mdm': 1, 'drop': 21}, status converged
+  pair 1 capped on 2.3% of calls; k' mean 8.0; 3% of pairs capped; misses/call 2.20 (receiver 1 a miss on 27%); support 1->1375 (max 2187); drops 21
+  uncapped-pair-1 calls (1583): gain ratio max(dB,d1)/d1 median 3.10 [2.75, 4.42], gmean 3.49, block wins 100%
+    Q_unc median 7.43 [6.87, 7.83]; Q_real 7.42; kappa median 2.31 [1.56, 2.71]
+    cost ratio C_B/C_1 median 12.07 [7.28, 13.79]; progress per unit cost vs MDM median 0.27 [0.21, 0.43], >1 on 6%
+    theorem assumptions on the 91% of calls with all pairs uncapped: max |cos| median 0.26, p90 0.50, max 0.50; min relative gain (beta) p10 0.61, median 0.84, min 0.000
+    with the fixed per-iteration overhead (0.33 ms/it) in both costs: C_B/C_1 median 2.43, progress per unit cost median 1.24 [0.78, 1.60], >1 on 65%
+  time split (s): scan 0.02 | pairs 0.28 cols 1.66 assemble 0.08 guard 0.13 update 0.31 | dry-run single updates 0.03 | step total 2.72 of 3.01
+w8a-kl2 k=16 seed=0: 2.9 s, 567 it, 1090 block calls, kinds {'block': 1033, 'mdm': 1, 'drop': 56}, status converged
+  pair 1 capped on 6.1% of calls; k' mean 15.9; 11% of pairs capped; misses/call 3.35 (receiver 1 a miss on 20%); support 1->2256 (max 2256); drops 56
+  uncapped-pair-1 calls (1023): gain ratio max(dB,d1)/d1 median 3.60 [3.00, 5.85], gmean 4.26, block wins 100%
+    Q_unc median 13.76 [12.18, 14.99]; Q_real 13.50; kappa median 3.39 [2.12, 4.34]
+    cost ratio C_B/C_1 median 16.46 [14.87, 20.93]; progress per unit cost vs MDM median 0.22 [0.15, 0.36], >1 on 5%
+    theorem assumptions on the 68% of calls with all pairs uncapped: max |cos| median 0.38, p90 0.50, max 0.50; min relative gain (beta) p10 0.51, median 0.74, min 0.016
+    with the fixed per-iteration overhead (0.33 ms/it) in both costs: C_B/C_1 median 2.95, progress per unit cost median 1.15 [0.61, 1.70], >1 on 58%
+  time split (s): scan 0.01 | pairs 0.19 cols 1.76 assemble 0.09 guard 0.12 update 0.41 | dry-run single updates 0.02 | step total 2.75 of 2.95
+w8a-kl2 k=16 seed=1: 3.0 s, 531 it, 1024 block calls, kinds {'block': 965, 'mdm': 2, 'drop': 57}, status converged
+  pair 1 capped on 6.6% of calls; k' mean 15.9; 10% of pairs capped; misses/call 3.46 (receiver 1 a miss on 21%); support 1->2171 (max 2171); drops 57
+  uncapped-pair-1 calls (956): gain ratio max(dB,d1)/d1 median 3.51 [3.10, 5.05], gmean 4.15, block wins 100%
+    Q_unc median 13.96 [12.62, 15.15]; Q_real 13.76; kappa median 3.60 [2.35, 4.43]
+    cost ratio C_B/C_1 median 16.48 [14.94, 21.19]; progress per unit cost vs MDM median 0.21 [0.15, 0.30], >1 on 6%
+    theorem assumptions on the 75% of calls with all pairs uncapped: max |cos| median 0.35, p90 0.50, max 0.50; min relative gain (beta) p10 0.58, median 0.76, min 0.017
+    with the fixed per-iteration overhead (0.34 ms/it) in both costs: C_B/C_1 median 2.94, progress per unit cost median 1.16 [0.61, 1.49], >1 on 62%
+  time split (s): scan 0.01 | pairs 0.18 cols 1.89 assemble 0.08 guard 0.12 update 0.34 | dry-run single updates 0.02 | step total 2.78 of 2.97
+w8a-kl2 k=16 seed=2: 2.9 s, 526 it, 1014 block calls, kinds {'block': 967, 'mdm': 3, 'drop': 44}, status converged
+  pair 1 capped on 5.7% of calls; k' mean 15.9; 9% of pairs capped; misses/call 3.52 (receiver 1 a miss on 19%); support 1->2185 (max 2185); drops 44
+  uncapped-pair-1 calls (956): gain ratio max(dB,d1)/d1 median 3.60 [3.00, 5.64], gmean 4.21, block wins 99%
+    Q_unc median 13.71 [12.10, 14.84]; Q_real 13.53; kappa median 3.43 [2.08, 4.40]
+    cost ratio C_B/C_1 median 16.78 [15.21, 32.68]; progress per unit cost vs MDM median 0.21 [0.14, 0.32], >1 on 4%
+    theorem assumptions on the 75% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.50, max 0.50; min relative gain (beta) p10 0.51, median 0.76, min 0.000
+    with the fixed per-iteration overhead (0.35 ms/it) in both costs: C_B/C_1 median 2.98, progress per unit cost median 1.13 [0.55, 1.68], >1 on 57%
+  time split (s): scan 0.01 | pairs 0.18 cols 1.80 assemble 0.08 guard 0.11 update 0.38 | dry-run single updates 0.02 | step total 2.74 of 2.94
+w8a-kl2 k=32 seed=0: 3.3 s, 433 it, 832 block calls, kinds {'block': 769, 'mdm': 5, 'drop': 58}, status converged
+  pair 1 capped on 7.6% of calls; k' mean 31.7; 12% of pairs capped; misses/call 4.40 (receiver 1 a miss on 12%); support 1->1388 (max 2255); drops 58
+  uncapped-pair-1 calls (769): gain ratio max(dB,d1)/d1 median 3.72 [3.21, 5.00], gmean 4.21, block wins 99%
+    Q_unc median 27.10 [22.77, 29.67]; Q_real 26.86; kappa median 6.56 [3.58, 8.33]
+    cost ratio C_B/C_1 median 26.40 [24.76, 45.51]; progress per unit cost vs MDM median 0.13 [0.08, 0.18], >1 on 3%
+    theorem assumptions on the 72% of calls with all pairs uncapped: max |cos| median 0.44, p90 0.50, max 0.50; min relative gain (beta) p10 0.50, median 0.76, min 0.016
+    with the fixed per-iteration overhead (0.38 ms/it) in both costs: C_B/C_1 median 3.71, progress per unit cost median 0.94 [0.51, 1.23], >1 on 43%
+  time split (s): scan 0.01 | pairs 0.16 cols 2.03 assemble 0.14 guard 0.13 update 0.53 | dry-run single updates 0.02 | step total 3.13 of 3.30
+w8a-kl2 k=32 seed=1: 2.7 s, 417 it, 796 block calls, kinds {'block': 739, 'mdm': 2, 'drop': 55}, status converged
+  pair 1 capped on 7.2% of calls; k' mean 31.7; 13% of pairs capped; misses/call 4.47 (receiver 1 a miss on 15%); support 1->2171 (max 2171); drops 55
+  uncapped-pair-1 calls (739): gain ratio max(dB,d1)/d1 median 3.75 [2.89, 6.60], gmean 4.46, block wins 99%
+    Q_unc median 24.70 [20.27, 28.13]; Q_real 24.19; kappa median 5.64 [3.18, 7.93]
+    cost ratio C_B/C_1 median 26.84 [24.64, 44.74]; progress per unit cost vs MDM median 0.13 [0.09, 0.24], >1 on 3%
+    theorem assumptions on the 60% of calls with all pairs uncapped: max |cos| median 0.43, p90 0.50, max 0.50; min relative gain (beta) p10 0.44, median 0.68, min 0.017
+    with the fixed per-iteration overhead (0.39 ms/it) in both costs: C_B/C_1 median 3.69, progress per unit cost median 0.94 [0.56, 1.44], >1 on 44%
+  time split (s): scan 0.01 | pairs 0.16 cols 1.54 assemble 0.14 guard 0.12 update 0.46 | dry-run single updates 0.01 | step total 2.56 of 2.74
+w8a-kl2 k=32 seed=2: 2.9 s, 401 it, 779 block calls, kinds {'block': 747, 'mdm': 2, 'drop': 30}, status converged
+  pair 1 capped on 3.9% of calls; k' mean 31.6; 10% of pairs capped; misses/call 4.58 (receiver 1 a miss on 13%); support 1->2186 (max 2186); drops 30
+  uncapped-pair-1 calls (749): gain ratio max(dB,d1)/d1 median 3.76 [3.08, 5.60], gmean 4.42, block wins 99%
+    Q_unc median 25.34 [20.78, 28.28]; Q_real 24.96; kappa median 5.97 [3.53, 7.67]
+    cost ratio C_B/C_1 median 26.51 [24.72, 48.92]; progress per unit cost vs MDM median 0.13 [0.09, 0.21], >1 on 4%
+    theorem assumptions on the 63% of calls with all pairs uncapped: max |cos| median 0.45, p90 0.50, max 0.50; min relative gain (beta) p10 0.43, median 0.69, min 0.000
+    with the fixed per-iteration overhead (0.39 ms/it) in both costs: C_B/C_1 median 3.63, progress per unit cost median 0.93 [0.53, 1.36], >1 on 43%
+  time split (s): scan 0.01 | pairs 0.14 cols 1.71 assemble 0.13 guard 0.11 update 0.53 | dry-run single updates 0.02 | step total 2.75 of 2.91
+a9a-kl2 k=1 seed=0: 21.2 s, 9758 it, 19508 block calls, kinds {'block': 16022, 'mdm': 3467, 'drop': 19}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.39 (receiver 1 a miss on 39%); support 1->3439 (max 4152); drops 19
+  uncapped-pair-1 calls (17535): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 7.86 [1.53, 8.80]; progress per unit cost vs MDM median 0.13 [0.11, 0.65], >1 on 0%
+    with the fixed per-iteration overhead (0.69 ms/it) in both costs: C_B/C_1 median 1.41, progress per unit cost median 0.71 [0.69, 0.81], >1 on 0%
+  time split (s): scan 0.20 | pairs 4.33 cols 3.92 assemble 0.31 guard 0.33 update 1.19 | dry-run single updates 0.40 | step total 14.26 of 21.19
+a9a-kl2 k=1 seed=1: 21.7 s, 9891 it, 19770 block calls, kinds {'block': 16155, 'mdm': 3589, 'drop': 26}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.38 (receiver 1 a miss on 38%); support 1->3391 (max 4151); drops 26
+  uncapped-pair-1 calls (17689): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 7.77 [1.59, 8.77]; progress per unit cost vs MDM median 0.13 [0.11, 0.63], >1 on 0%
+    with the fixed per-iteration overhead (0.69 ms/it) in both costs: C_B/C_1 median 1.40, progress per unit cost median 0.71 [0.69, 0.80], >1 on 0%
+  time split (s): scan 0.21 | pairs 4.40 cols 3.90 assemble 0.32 guard 0.33 update 1.45 | dry-run single updates 0.42 | step total 14.66 of 21.70
+a9a-kl2 k=1 seed=2: 22.9 s, 9907 it, 19799 block calls, kinds {'block': 16307, 'mdm': 3472, 'drop': 20}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.39 (receiver 1 a miss on 39%); support 1->3372 (max 4237); drops 20
+  uncapped-pair-1 calls (17715): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 7.92 [1.57, 8.89]; progress per unit cost vs MDM median 0.13 [0.11, 0.64], >1 on 0%
+    with the fixed per-iteration overhead (0.72 ms/it) in both costs: C_B/C_1 median 1.40, progress per unit cost median 0.71 [0.69, 0.80], >1 on 0%
+  time split (s): scan 0.21 | pairs 4.66 cols 4.27 assemble 0.32 guard 0.33 update 1.49 | dry-run single updates 0.42 | step total 15.63 of 22.94
+a9a-kl2 k=2 seed=0: 16.0 s, 5444 it, 10878 block calls, kinds {'block': 10211, 'drop': 15, 'mdm': 652}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.70 (receiver 1 a miss on 35%); support 1->3439 (max 4152); drops 15
+  uncapped-pair-1 calls (10209): gain ratio max(dB,d1)/d1 median 1.75 [1.65, 1.85], gmean 1.75, block wins 100%
+    Q_unc median 1.94 [1.88, 1.99]; Q_real 1.94; kappa median 1.10 [1.05, 1.15]
+    cost ratio C_B/C_1 median 9.33 [2.66, 10.10]; progress per unit cost vs MDM median 0.19 [0.17, 0.65], >1 on 3%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.10, p90 0.21, max 0.45; min relative gain (beta) p10 0.82, median 0.94, min 0.346
+    with the fixed per-iteration overhead (0.73 ms/it) in both costs: C_B/C_1 median 1.55, progress per unit cost median 1.10 [1.00, 1.19], >1 on 76%
+  time split (s): scan 0.13 | pairs 2.73 cols 4.35 assemble 0.23 guard 0.61 update 1.29 | dry-run single updates 0.24 | step total 11.88 of 15.97
+a9a-kl2 k=2 seed=1: 14.7 s, 5555 it, 11106 block calls, kinds {'block': 10382, 'drop': 5, 'mdm': 719}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.68 (receiver 1 a miss on 34%); support 1->3391 (max 4156); drops 5
+  uncapped-pair-1 calls (10380): gain ratio max(dB,d1)/d1 median 1.74 [1.65, 1.84], gmean 1.74, block wins 100%
+    Q_unc median 1.94 [1.88, 1.99]; Q_real 1.94; kappa median 1.10 [1.06, 1.16]
+    cost ratio C_B/C_1 median 9.52 [2.73, 10.32]; progress per unit cost vs MDM median 0.19 [0.17, 0.63], >1 on 2%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.10, p90 0.21, max 0.44; min relative gain (beta) p10 0.82, median 0.94, min 0.375
+    with the fixed per-iteration overhead (0.71 ms/it) in both costs: C_B/C_1 median 1.55, progress per unit cost median 1.11 [1.02, 1.19], >1 on 80%
+  time split (s): scan 0.12 | pairs 2.62 cols 3.41 assemble 0.23 guard 0.57 update 1.24 | dry-run single updates 0.23 | step total 10.61 of 14.68
+a9a-kl2 k=2 seed=2: 15.9 s, 5631 it, 11253 block calls, kinds {'block': 10516, 'drop': 17, 'mdm': 720}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.68 (receiver 1 a miss on 34%); support 1->3372 (max 4240); drops 17
+  uncapped-pair-1 calls (10514): gain ratio max(dB,d1)/d1 median 1.74 [1.65, 1.84], gmean 1.74, block wins 100%
+    Q_unc median 1.94 [1.88, 1.99]; Q_real 1.94; kappa median 1.11 [1.06, 1.16]
+    cost ratio C_B/C_1 median 9.37 [2.67, 10.30]; progress per unit cost vs MDM median 0.19 [0.17, 0.65], >1 on 3%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.11, p90 0.21, max 0.42; min relative gain (beta) p10 0.82, median 0.93, min 0.422
+    with the fixed per-iteration overhead (0.73 ms/it) in both costs: C_B/C_1 median 1.54, progress per unit cost median 1.10 [1.01, 1.19], >1 on 78%
+  time split (s): scan 0.13 | pairs 2.75 cols 4.02 assemble 0.24 guard 0.62 update 1.30 | dry-run single updates 0.24 | step total 11.63 of 15.87
+a9a-kl2 k=4 seed=0: 10.9 s, 3246 it, 6477 block calls, kinds {'block': 6331, 'drop': 33, 'mdm': 113}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 4.0; 0% of pairs capped; misses/call 1.18 (receiver 1 a miss on 29%); support 1->3439 (max 4153); drops 33
+  uncapped-pair-1 calls (6329): gain ratio max(dB,d1)/d1 median 2.76 [2.47, 3.06], gmean 2.75, block wins 100%
+    Q_unc median 3.69 [3.52, 3.85]; Q_real 3.69; kappa median 1.32 [1.22, 1.44]
+    cost ratio C_B/C_1 median 10.69 [4.61, 11.51]; progress per unit cost vs MDM median 0.27 [0.22, 0.56], >1 on 3%
+    theorem assumptions on the 98% of calls with all pairs uncapped: max |cos| median 0.18, p90 0.28, max 0.44; min relative gain (beta) p10 0.72, median 0.85, min 0.235
+    with the fixed per-iteration overhead (0.75 ms/it) in both costs: C_B/C_1 median 1.61, progress per unit cost median 1.53 [1.25, 1.81], >1 on 94%
+  time split (s): scan 0.08 | pairs 1.58 cols 3.44 assemble 0.19 guard 0.41 update 1.19 | dry-run single updates 0.14 | step total 8.35 of 10.87
+a9a-kl2 k=4 seed=1: 10.9 s, 3257 it, 6497 block calls, kinds {'block': 6340, 'drop': 26, 'mdm': 131}, status converged
+  pair 1 capped on 0.4% of calls; k' mean 4.0; 0% of pairs capped; misses/call 1.17 (receiver 1 a miss on 28%); support 1->3391 (max 4155); drops 26
+  uncapped-pair-1 calls (6339): gain ratio max(dB,d1)/d1 median 2.75 [2.47, 3.05], gmean 2.74, block wins 100%
+    Q_unc median 3.69 [3.53, 3.85]; Q_real 3.69; kappa median 1.33 [1.22, 1.45]
+    cost ratio C_B/C_1 median 10.62 [4.64, 11.49]; progress per unit cost vs MDM median 0.27 [0.22, 0.55], >1 on 3%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.19, p90 0.28, max 0.43; min relative gain (beta) p10 0.72, median 0.84, min 0.330
+    with the fixed per-iteration overhead (0.75 ms/it) in both costs: C_B/C_1 median 1.62, progress per unit cost median 1.52 [1.22, 1.81], >1 on 92%
+  time split (s): scan 0.08 | pairs 1.62 cols 3.39 assemble 0.19 guard 0.42 update 1.19 | dry-run single updates 0.14 | step total 8.41 of 10.91
+a9a-kl2 k=4 seed=2: 10.9 s, 3331 it, 6646 block calls, kinds {'block': 6460, 'drop': 29, 'mdm': 157}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 4.0; 0% of pairs capped; misses/call 1.15 (receiver 1 a miss on 28%); support 1->3372 (max 4242); drops 29
+  uncapped-pair-1 calls (6458): gain ratio max(dB,d1)/d1 median 2.76 [2.47, 3.05], gmean 2.74, block wins 100%
+    Q_unc median 3.69 [3.53, 3.84]; Q_real 3.68; kappa median 1.33 [1.22, 1.45]
+    cost ratio C_B/C_1 median 10.82 [4.78, 11.73]; progress per unit cost vs MDM median 0.26 [0.22, 0.53], >1 on 3%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.18, p90 0.28, max 0.42; min relative gain (beta) p10 0.72, median 0.84, min 0.257
+    with the fixed per-iteration overhead (0.75 ms/it) in both costs: C_B/C_1 median 1.62, progress per unit cost median 1.53 [1.26, 1.80], >1 on 93%
+  time split (s): scan 0.08 | pairs 1.66 cols 3.29 assemble 0.19 guard 0.42 update 1.19 | dry-run single updates 0.14 | step total 8.35 of 10.93
+a9a-kl2 k=8 seed=0: 8.9 s, 2062 it, 4110 block calls, kinds {'block': 4082, 'drop': 28}, status converged
+  pair 1 capped on 0.7% of calls; k' mean 8.0; 1% of pairs capped; misses/call 1.85 (receiver 1 a miss on 23%); support 1->3439 (max 4151); drops 28
+  uncapped-pair-1 calls (4081): gain ratio max(dB,d1)/d1 median 3.81 [3.23, 4.54], gmean 3.82, block wins 100%
+    Q_unc median 6.95 [6.52, 7.33]; Q_real 6.93; kappa median 1.78 [1.56, 2.05]
+    cost ratio C_B/C_1 median 13.37 [11.42, 14.46]; progress per unit cost vs MDM median 0.29 [0.22, 0.40], >1 on 4%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.24, p90 0.33, max 0.46; min relative gain (beta) p10 0.62, median 0.76, min 0.063
+    with the fixed per-iteration overhead (0.79 ms/it) in both costs: C_B/C_1 median 1.75, progress per unit cost median 1.86 [1.33, 2.41], >1 on 90%
+  time split (s): scan 0.05 | pairs 1.09 cols 3.31 assemble 0.19 guard 0.32 update 1.26 | dry-run single updates 0.09 | step total 7.22 of 8.89
+a9a-kl2 k=8 seed=1: 9.6 s, 2047 it, 4084 block calls, kinds {'block': 4064, 'drop': 20}, status converged
+  pair 1 capped on 0.6% of calls; k' mean 8.0; 0% of pairs capped; misses/call 1.85 (receiver 1 a miss on 22%); support 1->3391 (max 4155); drops 20
+  uncapped-pair-1 calls (4061): gain ratio max(dB,d1)/d1 median 3.84 [3.27, 4.59], gmean 3.85, block wins 100%
+    Q_unc median 6.97 [6.54, 7.35]; Q_real 6.96; kappa median 1.77 [1.55, 2.03]
+    cost ratio C_B/C_1 median 13.39 [11.83, 15.47]; progress per unit cost vs MDM median 0.29 [0.21, 0.40], >1 on 3%
+    theorem assumptions on the 97% of calls with all pairs uncapped: max |cos| median 0.24, p90 0.32, max 0.47; min relative gain (beta) p10 0.64, median 0.77, min 0.022
+    with the fixed per-iteration overhead (0.81 ms/it) in both costs: C_B/C_1 median 1.78, progress per unit cost median 1.87 [1.31, 2.40], >1 on 89%
+  time split (s): scan 0.05 | pairs 1.18 cols 3.70 assemble 0.19 guard 0.33 update 1.30 | dry-run single updates 0.10 | step total 7.87 of 9.59
+a9a-kl2 k=8 seed=2: 10.3 s, 2084 it, 4153 block calls, kinds {'block': 4127, 'drop': 26}, status converged
+  pair 1 capped on 0.7% of calls; k' mean 8.0; 1% of pairs capped; misses/call 1.84 (receiver 1 a miss on 22%); support 1->3372 (max 4241); drops 26
+  uncapped-pair-1 calls (4125): gain ratio max(dB,d1)/d1 median 3.82 [3.23, 4.57], gmean 3.84, block wins 100%
+    Q_unc median 6.96 [6.52, 7.34]; Q_real 6.95; kappa median 1.78 [1.55, 2.04]
+    cost ratio C_B/C_1 median 13.29 [11.85, 15.29]; progress per unit cost vs MDM median 0.29 [0.21, 0.41], >1 on 4%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.24, p90 0.33, max 0.47; min relative gain (beta) p10 0.63, median 0.77, min 0.148
+    with the fixed per-iteration overhead (0.81 ms/it) in both costs: C_B/C_1 median 1.78, progress per unit cost median 1.84 [1.32, 2.39], >1 on 88%
+  time split (s): scan 0.05 | pairs 1.20 cols 4.28 assemble 0.20 guard 0.35 update 1.36 | dry-run single updates 0.10 | step total 8.55 of 10.28
+a9a-kl2 k=16 seed=0: 8.5 s, 1435 it, 2847 block calls, kinds {'block': 2813, 'drop': 34}, status converged
+  pair 1 capped on 1.7% of calls; k' mean 16.0; 1% of pairs capped; misses/call 2.68 (receiver 1 a miss on 16%); support 1->3439 (max 4152); drops 34
+  uncapped-pair-1 calls (2798): gain ratio max(dB,d1)/d1 median 4.68 [3.98, 5.80], gmean 4.80, block wins 100%
+    Q_unc median 13.19 [12.24, 13.96]; Q_real 13.13; kappa median 2.69 [2.28, 3.15]
+    cost ratio C_B/C_1 median 18.54 [17.52, 24.83]; progress per unit cost vs MDM median 0.25 [0.17, 0.35], >1 on 2%
+    theorem assumptions on the 89% of calls with all pairs uncapped: max |cos| median 0.28, p90 0.35, max 0.46; min relative gain (beta) p10 0.56, median 0.70, min 0.000
+    with the fixed per-iteration overhead (0.84 ms/it) in both costs: C_B/C_1 median 2.05, progress per unit cost median 2.03 [1.31, 2.68], >1 on 83%
+  time split (s): scan 0.04 | pairs 0.85 cols 3.56 assemble 0.23 guard 0.30 update 1.52 | dry-run single updates 0.07 | step total 7.28 of 8.53
+a9a-kl2 k=16 seed=1: 8.8 s, 1481 it, 2934 block calls, kinds {'block': 2889, 'drop': 45}, status converged
+  pair 1 capped on 1.7% of calls; k' mean 16.0; 2% of pairs capped; misses/call 2.58 (receiver 1 a miss on 16%); support 1->3391 (max 4155); drops 45
+  uncapped-pair-1 calls (2883): gain ratio max(dB,d1)/d1 median 4.63 [3.91, 5.78], gmean 4.74, block wins 100%
+    Q_unc median 13.13 [12.17, 13.92]; Q_real 13.07; kappa median 2.71 [2.27, 3.19]
+    cost ratio C_B/C_1 median 18.16 [17.02, 23.78]; progress per unit cost vs MDM median 0.25 [0.18, 0.36], >1 on 2%
+    theorem assumptions on the 85% of calls with all pairs uncapped: max |cos| median 0.28, p90 0.35, max 0.47; min relative gain (beta) p10 0.55, median 0.70, min 0.005
+    with the fixed per-iteration overhead (0.82 ms/it) in both costs: C_B/C_1 median 2.11, progress per unit cost median 1.94 [1.27, 2.59], >1 on 82%
+  time split (s): scan 0.04 | pairs 0.92 cols 3.57 assemble 0.25 guard 0.32 update 1.61 | dry-run single updates 0.07 | step total 7.56 of 8.82
+a9a-kl2 k=16 seed=2: 8.5 s, 1486 it, 2958 block calls, kinds {'block': 2933, 'drop': 25}, status converged
+  pair 1 capped on 0.9% of calls; k' mean 16.0; 1% of pairs capped; misses/call 2.58 (receiver 1 a miss on 16%); support 1->3372 (max 4242); drops 25
+  uncapped-pair-1 calls (2930): gain ratio max(dB,d1)/d1 median 4.65 [3.88, 5.97], gmean 4.80, block wins 100%
+    Q_unc median 13.12 [12.06, 13.99]; Q_real 13.10; kappa median 2.69 [2.26, 3.20]
+    cost ratio C_B/C_1 median 18.54 [17.25, 23.31]; progress per unit cost vs MDM median 0.24 [0.18, 0.35], >1 on 2%
+    theorem assumptions on the 92% of calls with all pairs uncapped: max |cos| median 0.28, p90 0.35, max 0.46; min relative gain (beta) p10 0.54, median 0.70, min 0.009
+    with the fixed per-iteration overhead (0.81 ms/it) in both costs: C_B/C_1 median 2.10, progress per unit cost median 1.93 [1.31, 2.58], >1 on 85%
+  time split (s): scan 0.04 | pairs 0.90 cols 3.40 assemble 0.24 guard 0.30 update 1.57 | dry-run single updates 0.07 | step total 7.27 of 8.51
+a9a-kl2 k=32 seed=0: 9.1 s, 1153 it, 2262 block calls, kinds {'block': 2193, 'mdm': 2, 'drop': 67}, status converged
+  pair 1 capped on 3.1% of calls; k' mean 31.9; 3% of pairs capped; misses/call 3.38 (receiver 1 a miss on 10%); support 1->3439 (max 4157); drops 67
+  uncapped-pair-1 calls (2191): gain ratio max(dB,d1)/d1 median 5.32 [4.43, 6.65], gmean 5.44, block wins 100%
+    Q_unc median 24.70 [22.05, 26.60]; Q_real 24.54; kappa median 4.37 [3.60, 5.16]
+    cost ratio C_B/C_1 median 28.61 [27.06, 42.53]; progress per unit cost vs MDM median 0.17 [0.12, 0.25], >1 on 1%
+    theorem assumptions on the 73% of calls with all pairs uncapped: max |cos| median 0.31, p90 0.37, max 0.47; min relative gain (beta) p10 0.46, median 0.65, min 0.000
+    with the fixed per-iteration overhead (0.85 ms/it) in both costs: C_B/C_1 median 2.64, progress per unit cost median 1.77 [1.24, 2.38], >1 on 82%
+  time split (s): scan 0.03 | pairs 0.75 cols 3.78 assemble 0.39 guard 0.34 update 2.08 | dry-run single updates 0.05 | step total 8.08 of 9.09
+a9a-kl2 k=32 seed=1: 10.5 s, 1223 it, 2410 block calls, kinds {'block': 2345, 'mdm': 1, 'drop': 64}, status converged
+  pair 1 capped on 2.8% of calls; k' mean 31.9; 3% of pairs capped; misses/call 3.15 (receiver 1 a miss on 10%); support 1->3391 (max 4156); drops 64
+  uncapped-pair-1 calls (2342): gain ratio max(dB,d1)/d1 median 5.10 [4.35, 6.56], gmean 5.33, block wins 100%
+    Q_unc median 24.74 [22.16, 26.65]; Q_real 24.63; kappa median 4.54 [3.73, 5.26]
+    cost ratio C_B/C_1 median 29.09 [26.49, 43.49]; progress per unit cost vs MDM median 0.17 [0.12, 0.24], >1 on 1%
+    theorem assumptions on the 68% of calls with all pairs uncapped: max |cos| median 0.31, p90 0.37, max 0.47; min relative gain (beta) p10 0.46, median 0.65, min 0.000
+    with the fixed per-iteration overhead (0.95 ms/it) in both costs: C_B/C_1 median 2.84, progress per unit cost median 1.71 [1.15, 2.31], >1 on 80%
+  time split (s): scan 0.04 | pairs 0.98 cols 3.97 assemble 0.46 guard 0.39 update 2.53 | dry-run single updates 0.07 | step total 9.32 of 10.52
+a9a-kl2 k=32 seed=2: 10.7 s, 1151 it, 2274 block calls, kinds {'block': 2224, 'drop': 50}, status converged
+  pair 1 capped on 2.5% of calls; k' mean 31.9; 2% of pairs capped; misses/call 3.37 (receiver 1 a miss on 9%); support 1->3372 (max 4241); drops 50
+  uncapped-pair-1 calls (2217): gain ratio max(dB,d1)/d1 median 5.20 [4.37, 6.76], gmean 5.36, block wins 100%
+    Q_unc median 24.51 [21.85, 26.51]; Q_real 24.38; kappa median 4.41 [3.62, 5.19]
+    cost ratio C_B/C_1 median 30.67 [27.13, 46.31]; progress per unit cost vs MDM median 0.16 [0.11, 0.23], >1 on 1%
+    theorem assumptions on the 70% of calls with all pairs uncapped: max |cos| median 0.31, p90 0.37, max 0.47; min relative gain (beta) p10 0.45, median 0.64, min 0.009
+    with the fixed per-iteration overhead (0.92 ms/it) in both costs: C_B/C_1 median 3.06, progress per unit cost median 1.59 [1.09, 2.17], >1 on 79%
+  time split (s): scan 0.03 | pairs 0.99 cols 4.25 assemble 0.45 guard 0.39 update 2.55 | dry-run single updates 0.07 | step total 9.63 of 10.73
+covtype-kl2 k=1 seed=0: 33.4 s, 12817 it, 25622 block calls, kinds {'block': 19119, 'mdm': 6487, 'drop': 16}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.36 (receiver 1 a miss on 36%); support 1->4362 (max 4749); drops 16
+  uncapped-pair-1 calls (21978): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 8.43 [2.12, 9.52]; progress per unit cost vs MDM median 0.12 [0.11, 0.47], >1 on 0%
+    with the fixed per-iteration overhead (0.90 ms/it) in both costs: C_B/C_1 median 1.38, progress per unit cost median 0.72 [0.70, 0.78], >1 on 0%
+  time split (s): scan 0.30 | pairs 7.97 cols 2.97 assemble 0.43 guard 0.47 update 1.95 | dry-run single updates 0.60 | step total 21.46 of 33.36
+covtype-kl2 k=1 seed=1: 27.9 s, 12414 it, 24822 block calls, kinds {'block': 18473, 'mdm': 6339, 'drop': 10}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.36 (receiver 1 a miss on 36%); support 1->4309 (max 4671); drops 10
+  uncapped-pair-1 calls (21555): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 8.60 [2.13, 9.60]; progress per unit cost vs MDM median 0.12 [0.10, 0.47], >1 on 0%
+    with the fixed per-iteration overhead (0.83 ms/it) in both costs: C_B/C_1 median 1.38, progress per unit cost median 0.72 [0.70, 0.78], >1 on 0%
+  time split (s): scan 0.26 | pairs 6.33 cols 2.50 assemble 0.39 guard 0.39 update 1.71 | dry-run single updates 0.53 | step total 17.32 of 27.94
+covtype-kl2 k=1 seed=2: 28.6 s, 12574 it, 25135 block calls, kinds {'block': 18247, 'mdm': 6873, 'drop': 15}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 1.0; 0% of pairs capped; misses/call 0.36 (receiver 1 a miss on 36%); support 1->4331 (max 4737); drops 15
+  uncapped-pair-1 calls (21664): gain ratio max(dB,d1)/d1 median 1.00 [1.00, 1.00], gmean 1.00, block wins 0%
+    Q_unc median 1.00 [1.00, 1.00]; Q_real 1.00; kappa median 1.00 [1.00, 1.00]
+    cost ratio C_B/C_1 median 8.60 [2.14, 9.62]; progress per unit cost vs MDM median 0.12 [0.10, 0.47], >1 on 0%
+    with the fixed per-iteration overhead (0.85 ms/it) in both costs: C_B/C_1 median 1.38, progress per unit cost median 0.73 [0.70, 0.78], >1 on 0%
+  time split (s): scan 0.26 | pairs 6.55 cols 2.44 assemble 0.39 guard 0.40 update 1.70 | dry-run single updates 0.54 | step total 17.67 of 28.58
+covtype-kl2 k=2 seed=0: 20.4 s, 7840 it, 15670 block calls, kinds {'block': 14399, 'drop': 15, 'mdm': 1256}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.58 (receiver 1 a miss on 29%); support 1->4362 (max 4748); drops 15
+  uncapped-pair-1 calls (14398): gain ratio max(dB,d1)/d1 median 1.53 [1.44, 1.64], gmean 1.55, block wins 100%
+    Q_unc median 1.96 [1.92, 1.99]; Q_real 1.96; kappa median 1.28 [1.19, 1.35]
+    cost ratio C_B/C_1 median 10.50 [3.53, 11.21]; progress per unit cost vs MDM median 0.15 [0.13, 0.42], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.28, p90 0.40, max 0.50; min relative gain (beta) p10 0.87, median 0.96, min 0.269
+    with the fixed per-iteration overhead (0.89 ms/it) in both costs: C_B/C_1 median 1.48, progress per unit cost median 1.02 [0.96, 1.11], >1 on 59%
+  time split (s): scan 0.17 | pairs 4.23 cols 2.32 assemble 0.33 guard 0.79 update 1.70 | dry-run single updates 0.33 | step total 13.31 of 20.44
+covtype-kl2 k=2 seed=1: 21.6 s, 7725 it, 15444 block calls, kinds {'block': 14361, 'drop': 5, 'mdm': 1078}, status converged
+  pair 1 capped on 0.0% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.58 (receiver 1 a miss on 29%); support 1->4309 (max 4672); drops 5
+  uncapped-pair-1 calls (14360): gain ratio max(dB,d1)/d1 median 1.52 [1.44, 1.64], gmean 1.55, block wins 100%
+    Q_unc median 1.96 [1.92, 2.00]; Q_real 1.96; kappa median 1.29 [1.19, 1.36]
+    cost ratio C_B/C_1 median 10.40 [3.53, 11.11]; progress per unit cost vs MDM median 0.15 [0.13, 0.42], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.29, p90 0.40, max 0.49; min relative gain (beta) p10 0.88, median 0.96, min 0.269
+    with the fixed per-iteration overhead (0.90 ms/it) in both costs: C_B/C_1 median 1.48, progress per unit cost median 1.01 [0.94, 1.10], >1 on 55%
+  time split (s): scan 0.18 | pairs 4.61 cols 2.51 assemble 0.34 guard 0.83 update 1.77 | dry-run single updates 0.34 | step total 14.49 of 21.62
+covtype-kl2 k=2 seed=2: 21.9 s, 7825 it, 15643 block calls, kinds {'block': 14247, 'drop': 8, 'mdm': 1388}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 2.0; 0% of pairs capped; misses/call 0.58 (receiver 1 a miss on 29%); support 1->4331 (max 4738); drops 8
+  uncapped-pair-1 calls (14247): gain ratio max(dB,d1)/d1 median 1.53 [1.44, 1.64], gmean 1.55, block wins 100%
+    Q_unc median 1.96 [1.92, 2.00]; Q_real 1.96; kappa median 1.28 [1.19, 1.35]
+    cost ratio C_B/C_1 median 10.39 [3.50, 11.36]; progress per unit cost vs MDM median 0.15 [0.13, 0.42], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.28, p90 0.40, max 0.49; min relative gain (beta) p10 0.88, median 0.96, min 0.250
+    with the fixed per-iteration overhead (0.91 ms/it) in both costs: C_B/C_1 median 1.48, progress per unit cost median 1.02 [0.95, 1.10], >1 on 56%
+  time split (s): scan 0.18 | pairs 4.74 cols 2.46 assemble 0.33 guard 0.82 update 1.75 | dry-run single updates 0.34 | step total 14.59 of 21.90
+covtype-kl2 k=4 seed=0: 16.3 s, 5387 it, 10765 block calls, kinds {'block': 10698, 'drop': 11, 'mdm': 56}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 4.0; 0% of pairs capped; misses/call 0.85 (receiver 1 a miss on 21%); support 1->4362 (max 4750); drops 11
+  uncapped-pair-1 calls (10698): gain ratio max(dB,d1)/d1 median 2.05 [1.87, 2.29], gmean 2.09, block wins 100%
+    Q_unc median 3.82 [3.71, 3.91]; Q_real 3.82; kappa median 1.85 [1.67, 2.02]
+    cost ratio C_B/C_1 median 11.88 [10.68, 12.60]; progress per unit cost vs MDM median 0.18 [0.15, 0.24], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.44, max 0.50; min relative gain (beta) p10 0.82, median 0.90, min 0.137
+    with the fixed per-iteration overhead (0.92 ms/it) in both costs: C_B/C_1 median 1.53, progress per unit cost median 1.27 [1.11, 1.46], >1 on 87%
+  time split (s): scan 0.12 | pairs 3.19 cols 2.26 assemble 0.30 guard 0.61 update 1.82 | dry-run single updates 0.23 | step total 11.18 of 16.28
+covtype-kl2 k=4 seed=1: 15.6 s, 5183 it, 10360 block calls, kinds {'block': 10257, 'drop': 6, 'mdm': 97}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 4.0; 0% of pairs capped; misses/call 0.87 (receiver 1 a miss on 21%); support 1->4310 (max 4671); drops 6
+  uncapped-pair-1 calls (10256): gain ratio max(dB,d1)/d1 median 2.05 [1.88, 2.28], gmean 2.09, block wins 100%
+    Q_unc median 3.82 [3.71, 3.91]; Q_real 3.82; kappa median 1.85 [1.67, 2.01]
+    cost ratio C_B/C_1 median 12.04 [10.31, 12.87]; progress per unit cost vs MDM median 0.18 [0.15, 0.24], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.43, max 0.50; min relative gain (beta) p10 0.81, median 0.90, min 0.109
+    with the fixed per-iteration overhead (0.91 ms/it) in both costs: C_B/C_1 median 1.56, progress per unit cost median 1.26 [1.09, 1.44], >1 on 86%
+  time split (s): scan 0.12 | pairs 3.10 cols 2.17 assemble 0.29 guard 0.59 update 1.76 | dry-run single updates 0.22 | step total 10.82 of 15.64
+covtype-kl2 k=4 seed=2: 15.5 s, 5243 it, 10478 block calls, kinds {'block': 10378, 'drop': 14, 'mdm': 86}, status converged
+  pair 1 capped on 0.1% of calls; k' mean 4.0; 0% of pairs capped; misses/call 0.87 (receiver 1 a miss on 21%); support 1->4331 (max 4738); drops 14
+  uncapped-pair-1 calls (10378): gain ratio max(dB,d1)/d1 median 2.05 [1.89, 2.27], gmean 2.09, block wins 100%
+    Q_unc median 3.82 [3.71, 3.91]; Q_real 3.82; kappa median 1.85 [1.68, 2.01]
+    cost ratio C_B/C_1 median 11.98 [10.42, 12.61]; progress per unit cost vs MDM median 0.18 [0.16, 0.24], >1 on 0%
+    theorem assumptions on the 100% of calls with all pairs uncapped: max |cos| median 0.37, p90 0.43, max 0.50; min relative gain (beta) p10 0.82, median 0.90, min 0.131
+    with the fixed per-iteration overhead (0.92 ms/it) in both costs: C_B/C_1 median 1.53, progress per unit cost median 1.29 [1.12, 1.45], >1 on 88%
+  time split (s): scan 0.12 | pairs 2.93 cols 2.21 assemble 0.29 guard 0.59 update 1.78 | dry-run single updates 0.23 | step total 10.54 of 15.48
+covtype-kl2 k=8 seed=0: 13.4 s, 4044 it, 8078 block calls, kinds {'block': 8066, 'drop': 12}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 8.0; 0% of pairs capped; misses/call 1.13 (receiver 1 a miss on 14%); support 1->4362 (max 4748); drops 12
+  uncapped-pair-1 calls (8065): gain ratio max(dB,d1)/d1 median 2.44 [2.19, 2.79], gmean 2.50, block wins 100%
+    Q_unc median 7.43 [7.20, 7.65]; Q_real 7.43; kappa median 3.03 [2.65, 3.35]
+    cost ratio C_B/C_1 median 14.61 [13.91, 15.23]; progress per unit cost vs MDM median 0.17 [0.15, 0.21], >1 on 0%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.46, max 0.50; min relative gain (beta) p10 0.77, median 0.86, min 0.030
+    with the fixed per-iteration overhead (0.93 ms/it) in both costs: C_B/C_1 median 1.64, progress per unit cost median 1.43 [1.22, 1.67], >1 on 87%
+  time split (s): scan 0.09 | pairs 2.29 cols 2.24 assemble 0.34 guard 0.52 update 2.05 | dry-run single updates 0.17 | step total 9.54 of 13.38
+covtype-kl2 k=8 seed=1: 13.0 s, 3898 it, 7784 block calls, kinds {'block': 7768, 'drop': 16}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 8.0; 0% of pairs capped; misses/call 1.15 (receiver 1 a miss on 14%); support 1->4309 (max 4671); drops 16
+  uncapped-pair-1 calls (7768): gain ratio max(dB,d1)/d1 median 2.46 [2.21, 2.82], gmean 2.53, block wins 100%
+    Q_unc median 7.43 [7.18, 7.65]; Q_real 7.43; kappa median 3.00 [2.62, 3.32]
+    cost ratio C_B/C_1 median 14.47 [13.73, 15.17]; progress per unit cost vs MDM median 0.18 [0.15, 0.22], >1 on 0%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.46, max 0.50; min relative gain (beta) p10 0.77, median 0.86, min 0.109
+    with the fixed per-iteration overhead (0.90 ms/it) in both costs: C_B/C_1 median 1.66, progress per unit cost median 1.42 [1.20, 1.66], >1 on 86%
+  time split (s): scan 0.09 | pairs 2.22 cols 2.18 assemble 0.33 guard 0.51 update 2.07 | dry-run single updates 0.17 | step total 9.37 of 12.95
+covtype-kl2 k=8 seed=2: 13.4 s, 3928 it, 7847 block calls, kinds {'block': 7834, 'drop': 13}, status converged
+  pair 1 capped on 0.2% of calls; k' mean 8.0; 0% of pairs capped; misses/call 1.16 (receiver 1 a miss on 14%); support 1->4331 (max 4737); drops 13
+  uncapped-pair-1 calls (7834): gain ratio max(dB,d1)/d1 median 2.45 [2.20, 2.82], gmean 2.52, block wins 100%
+    Q_unc median 7.42 [7.19, 7.64]; Q_real 7.42; kappa median 2.99 [2.62, 3.33]
+    cost ratio C_B/C_1 median 14.55 [13.84, 15.37]; progress per unit cost vs MDM median 0.17 [0.14, 0.22], >1 on 0%
+    theorem assumptions on the 99% of calls with all pairs uncapped: max |cos| median 0.40, p90 0.46, max 0.50; min relative gain (beta) p10 0.77, median 0.86, min 0.004
+    with the fixed per-iteration overhead (0.94 ms/it) in both costs: C_B/C_1 median 1.64, progress per unit cost median 1.42 [1.21, 1.67], >1 on 86%
+  time split (s): scan 0.09 | pairs 2.35 cols 2.18 assemble 0.34 guard 0.51 update 2.08 | dry-run single updates 0.17 | step total 9.64 of 13.42
+covtype-kl2 k=16 seed=0: 14.4 s, 3297 it, 6582 block calls, kinds {'block': 6559, 'mdm': 1, 'drop': 22}, status converged
+  pair 1 capped on 0.4% of calls; k' mean 16.0; 1% of pairs capped; misses/call 1.39 (receiver 1 a miss on 9%); support 1->4362 (max 4750); drops 22
+  uncapped-pair-1 calls (6555): gain ratio max(dB,d1)/d1 median 2.68 [2.43, 3.06], gmean 2.75, block wins 100%
+    Q_unc median 14.50 [13.91, 14.96]; Q_real 14.50; kappa median 5.34 [4.62, 5.89]
+    cost ratio C_B/C_1 median 19.54 [18.60, 21.48]; progress per unit cost vs MDM median 0.14 [0.12, 0.16], >1 on 0%
+    theorem assumptions on the 97% of calls with all pairs uncapped: max |cos| median 0.41, p90 0.47, max 0.50; min relative gain (beta) p10 0.71, median 0.83, min 0.000
+    with the fixed per-iteration overhead (0.98 ms/it) in both costs: C_B/C_1 median 1.90, progress per unit cost median 1.36 [1.16, 1.57], >1 on 86%
+  time split (s): scan 0.08 | pairs 2.27 cols 2.46 assemble 0.52 guard 0.59 update 3.09 | dry-run single updates 0.15 | step total 11.12 of 14.44
+covtype-kl2 k=16 seed=1: 14.0 s, 3161 it, 6307 block calls, kinds {'block': 6276, 'mdm': 2, 'drop': 29}, status converged
+  pair 1 capped on 0.5% of calls; k' mean 16.0; 0% of pairs capped; misses/call 1.43 (receiver 1 a miss on 9%); support 1->4309 (max 4672); drops 29
+  uncapped-pair-1 calls (6277): gain ratio max(dB,d1)/d1 median 2.70 [2.42, 3.10], gmean 2.77, block wins 100%
+    Q_unc median 14.49 [13.93, 14.95]; Q_real 14.49; kappa median 5.31 [4.58, 5.93]
+    cost ratio C_B/C_1 median 19.35 [18.58, 21.04]; progress per unit cost vs MDM median 0.14 [0.12, 0.17], >1 on 0%
+    theorem assumptions on the 97% of calls with all pairs uncapped: max |cos| median 0.41, p90 0.47, max 0.50; min relative gain (beta) p10 0.71, median 0.82, min 0.062
+    with the fixed per-iteration overhead (0.98 ms/it) in both costs: C_B/C_1 median 1.88, progress per unit cost median 1.36 [1.15, 1.60], >1 on 85%
+  time split (s): scan 0.08 | pairs 2.12 cols 2.62 assemble 0.50 guard 0.58 update 3.03 | dry-run single updates 0.15 | step total 10.89 of 14.05
+covtype-kl2 k=16 seed=2: 14.3 s, 3378 it, 6746 block calls, kinds {'block': 6716, 'mdm': 2, 'drop': 28}, status converged
+  pair 1 capped on 0.4% of calls; k' mean 16.0; 1% of pairs capped; misses/call 1.35 (receiver 1 a miss on 9%); support 1->4333 (max 4737); drops 28
+  uncapped-pair-1 calls (6716): gain ratio max(dB,d1)/d1 median 2.74 [2.40, 3.22], gmean 2.83, block wins 100%
+    Q_unc median 14.50 [13.89, 15.02]; Q_real 14.49; kappa median 5.19 [4.46, 5.91]
+    cost ratio C_B/C_1 median 19.39 [18.60, 21.09]; progress per unit cost vs MDM median 0.14 [0.12, 0.17], >1 on 0%
+    theorem assumptions on the 96% of calls with all pairs uncapped: max |cos| median 0.41, p90 0.47, max 0.50; min relative gain (beta) p10 0.71, median 0.82, min 0.004
+    with the fixed per-iteration overhead (0.97 ms/it) in both costs: C_B/C_1 median 1.88, progress per unit cost median 1.38 [1.17, 1.64], >1 on 86%
+  time split (s): scan 0.08 | pairs 2.24 cols 2.33 assemble 0.53 guard 0.59 update 3.09 | dry-run single updates 0.16 | step total 10.91 of 14.28
+covtype-kl2 k=32 seed=0: 16.3 s, 2810 it, 5564 block calls, kinds {'block': 5495, 'mdm': 4, 'drop': 65}, status converged
+  pair 1 capped on 1.2% of calls; k' mean 32.0; 2% of pairs capped; misses/call 1.65 (receiver 1 a miss on 5%); support 1->4364 (max 4749); drops 65
+  uncapped-pair-1 calls (5497): gain ratio max(dB,d1)/d1 median 2.82 [2.56, 3.18], gmean 2.86, block wins 100%
+    Q_unc median 28.11 [26.25, 29.30]; Q_real 28.07; kappa median 9.79 [8.30, 10.92]
+    cost ratio C_B/C_1 median 30.37 [28.60, 33.63]; progress per unit cost vs MDM median 0.09 [0.08, 0.11], >1 on 0%
+    theorem assumptions on the 87% of calls with all pairs uncapped: max |cos| median 0.42, p90 0.47, max 0.50; min relative gain (beta) p10 0.61, median 0.78, min 0.000
+    with the fixed per-iteration overhead (1.02 ms/it) in both costs: C_B/C_1 median 2.42, progress per unit cost median 1.14 [0.99, 1.30], >1 on 74%
+  time split (s): scan 0.07 | pairs 2.23 cols 2.54 assemble 0.93 guard 0.72 update 4.70 | dry-run single updates 0.13 | step total 13.33 of 16.28
+covtype-kl2 k=32 seed=1: 16.2 s, 2740 it, 5441 block calls, kinds {'block': 5381, 'mdm': 4, 'drop': 56}, status converged
+  pair 1 capped on 1.1% of calls; k' mean 32.0; 2% of pairs capped; misses/call 1.66 (receiver 1 a miss on 5%); support 1->4311 (max 4673); drops 56
+  uncapped-pair-1 calls (5381): gain ratio max(dB,d1)/d1 median 2.91 [2.61, 3.36], gmean 2.98, block wins 100%
+    Q_unc median 28.00 [26.33, 29.26]; Q_real 27.97; kappa median 9.41 [8.01, 10.53]
+    cost ratio C_B/C_1 median 29.57 [28.16, 32.81]; progress per unit cost vs MDM median 0.10 [0.08, 0.12], >1 on 0%
+    theorem assumptions on the 86% of calls with all pairs uncapped: max |cos| median 0.42, p90 0.48, max 0.50; min relative gain (beta) p10 0.61, median 0.77, min 0.089
+    with the fixed per-iteration overhead (1.02 ms/it) in both costs: C_B/C_1 median 2.39, progress per unit cost median 1.18 [1.00, 1.38], >1 on 75%
+  time split (s): scan 0.07 | pairs 2.12 cols 2.76 assemble 0.94 guard 0.71 update 4.72 | dry-run single updates 0.13 | step total 13.35 of 16.22
+covtype-kl2 k=32 seed=2: 17.5 s, 2922 it, 5771 block calls, kinds {'block': 5668, 'mdm': 5, 'drop': 98}, status converged
+  pair 1 capped on 1.8% of calls; k' mean 32.0; 2% of pairs capped; misses/call 1.59 (receiver 1 a miss on 5%); support 1->4332 (max 4737); drops 98
+  uncapped-pair-1 calls (5669): gain ratio max(dB,d1)/d1 median 2.92 [2.60, 3.36], gmean 2.99, block wins 100%
+    Q_unc median 28.16 [26.49, 29.43]; Q_real 28.11; kappa median 9.38 [8.00, 10.61]
+    cost ratio C_B/C_1 median 30.17 [28.52, 34.37]; progress per unit cost vs MDM median 0.09 [0.08, 0.11], >1 on 0%
+    theorem assumptions on the 84% of calls with all pairs uncapped: max |cos| median 0.43, p90 0.48, max 0.50; min relative gain (beta) p10 0.62, median 0.78, min 0.004
+    with the fixed per-iteration overhead (1.05 ms/it) in both costs: C_B/C_1 median 2.40, progress per unit cost median 1.18 [0.98, 1.39], >1 on 73%
+  time split (s): scan 0.08 | pairs 2.42 cols 2.70 assemble 1.00 guard 0.80 update 5.06 | dry-run single updates 0.14 | step total 14.39 of 17.53

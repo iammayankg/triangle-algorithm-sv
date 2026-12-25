@@ -1,0 +1,66 @@
+ijcnn1-kl2   mdm-exact seed 0: 32.2 s 5594 it converged peak 0.26 GB
+ijcnn1-kl2   mdm-exact seed 1: 31.3 s 5543 it converged peak 0.26 GB
+ijcnn1-kl2   mdm-exact seed 2: 30.6 s 5447 it converged peak 0.26 GB
+ijcnn1-kl2   block16-exact seed 0: 18.9 s 1375 it converged peak 0.26 GB
+ijcnn1-kl2   block16-exact seed 1: 18.9 s 1385 it converged peak 0.26 GB
+ijcnn1-kl2   block16-exact seed 2: 18.4 s 1360 it converged peak 0.26 GB
+w8a-kl2      mdm-exact seed 0: 42.8 s 4376 it converged peak 0.44 GB
+w8a-kl2      mdm-exact seed 1: 39.9 s 4255 it converged peak 0.44 GB
+w8a-kl2      mdm-exact seed 2: 41.3 s 4291 it converged peak 0.44 GB
+w8a-kl2      block16-exact seed 0: 13.7 s 567 it converged peak 0.44 GB
+w8a-kl2      block16-exact seed 1: 13.5 s 531 it converged peak 0.44 GB
+w8a-kl2      block16-exact seed 2: 13.8 s 526 it converged peak 0.44 GB
+a9a-kl2      mdm-exact seed 0: 176.3 s 9521 it converged peak 0.29 GB
+a9a-kl2      mdm-exact seed 1: 176.8 s 9568 it converged peak 0.29 GB
+a9a-kl2      mdm-exact seed 2: 181.0 s 9758 it converged peak 0.29 GB
+a9a-kl2      block16-exact seed 0: 56.7 s 1435 it converged peak 0.29 GB
+a9a-kl2      block16-exact seed 1: 56.7 s 1481 it converged peak 0.29 GB
+a9a-kl2      block16-exact seed 2: 56.2 s 1486 it converged peak 0.29 GB
+covtype-kl2  mdm-exact seed 0: 167.0 s 11844 it converged peak 0.38 GB
+covtype-kl2  mdm-exact seed 1: 164.4 s 11705 it converged peak 0.37 GB
+covtype-kl2  mdm-exact seed 2: 165.8 s 11817 it converged peak 0.37 GB
+covtype-kl2  block16-exact seed 0: 88.4 s 3297 it converged peak 0.37 GB
+covtype-kl2  block16-exact seed 1: 82.5 s 3161 it converged peak 0.37 GB
+covtype-kl2  block16-exact seed 2: 89.4 s 3378 it converged peak 0.37 GB
+cell         solver          time (s)   scan    col   step  other   iters   cols  drops  peak GB status
+a9a-kl2      block16-exact    56.5 ±  0.7    0.0   52.3    0.0    4.2    1467 184370     35     0.29 converged
+a9a-kl2      mdm-exact   178.0 ±  6.5    0.2  167.0    0.0   10.8    9616 605354      0     0.29 converged
+covtype-kl2  block16-exact    86.8 ±  9.3    0.1   76.7    0.0   10.0    3279 451124     26     0.37 converged
+covtype-kl2  mdm-exact   165.7 ±  3.3    0.2  150.0    0.0   15.5   11789 889450      0     0.38 converged
+ijcnn1-kl2   block16-exact    18.7 ±  0.7    0.0   15.9    0.0    2.8    1373 119541     95     0.26 converged
+ijcnn1-kl2   mdm-exact    31.4 ±  2.0    0.1   27.6    0.0    3.7    5528 208571      0     0.26 converged
+w8a-kl2      block16-exact    13.7 ±  0.3    0.0   12.7    0.0    1.0     541  39563     52     0.44 converged
+w8a-kl2      mdm-exact    41.3 ±  3.5    0.1   39.1    0.0    2.1    4307 122851      0     0.44 converged
+ijcnn1-kl2   mdm-exact seed 0: 23.6 s 5594 it converged peak 0.48 GB
+ijcnn1-kl2   mdm-exact seed 1: 23.2 s 5543 it converged peak 0.48 GB
+ijcnn1-kl2   mdm-exact seed 2: 21.9 s 5447 it converged peak 0.48 GB
+ijcnn1-kl2   block16-exact seed 0: 8.0 s 1375 it converged peak 0.48 GB
+ijcnn1-kl2   block16-exact seed 1: 7.5 s 1385 it converged peak 0.48 GB
+ijcnn1-kl2   block16-exact seed 2: 7.1 s 1360 it converged peak 0.48 GB
+w8a-kl2      mdm-exact seed 0: 3.4 s 4376 it converged peak 0.51 GB
+w8a-kl2      mdm-exact seed 1: 3.2 s 4255 it converged peak 0.50 GB
+w8a-kl2      mdm-exact seed 2: 3.4 s 4291 it converged peak 0.50 GB
+w8a-kl2      block16-exact seed 0: 2.2 s 567 it converged peak 0.51 GB
+w8a-kl2      block16-exact seed 1: 2.1 s 531 it converged peak 0.50 GB
+w8a-kl2      block16-exact seed 2: 2.1 s 526 it converged peak 0.50 GB
+a9a-kl2      mdm-exact seed 0: 158.3 s 9521 it converged peak 0.52 GB
+a9a-kl2      mdm-exact seed 1: 159.7 s 9568 it converged peak 0.52 GB
+a9a-kl2      mdm-exact seed 2: 163.9 s 9758 it converged peak 0.52 GB
+a9a-kl2      block16-exact seed 0: 41.2 s 1435 it converged peak 0.52 GB
+a9a-kl2      block16-exact seed 1: 41.5 s 1481 it converged peak 0.52 GB
+a9a-kl2      block16-exact seed 2: 42.1 s 1486 it converged peak 0.52 GB
+covtype-kl2  mdm-exact seed 0: 159.3 s 11844 it converged peak 0.57 GB
+covtype-kl2  mdm-exact seed 1: 153.5 s 11705 it converged peak 0.57 GB
+covtype-kl2  mdm-exact seed 2: 158.1 s 11817 it converged peak 0.57 GB
+covtype-kl2  block16-exact seed 0: 71.7 s 3297 it converged peak 0.57 GB
+covtype-kl2  block16-exact seed 1: 68.2 s 3161 it converged peak 0.57 GB
+covtype-kl2  block16-exact seed 2: 74.6 s 3378 it converged peak 0.57 GB
+cell         solver          time (s)   scan    col   step  other   iters   cols  drops  peak GB status
+a9a-kl2      mdm-exact   169.3 ± 10.3    0.2  158.4    0.0   10.7    9616 573179      0     0.40 converged
+a9a-kl2      block16-exact    49.1 ±  8.6    0.0   44.7    0.0    4.3    1467 158028     35     0.40 converged
+covtype-kl2  mdm-exact   161.4 ±  5.5    0.2  145.5    0.0   15.6   11789 856481      0     0.47 converged
+covtype-kl2  block16-exact    79.1 ±  9.4    0.1   68.9    0.0   10.1    3279 403665     26     0.47 converged
+ijcnn1-kl2   mdm-exact    27.1 ±  4.9    0.1   23.3    0.0    3.7    5528 176541      0     0.37 converged
+ijcnn1-kl2   block16-exact    13.1 ±  6.5    0.0   10.2    0.0    2.9    1373  76610     95     0.37 converged
+w8a-kl2      mdm-exact    22.3 ± 21.9    0.1   20.2    0.4    1.6    4307  63218      0     0.47 converged
+w8a-kl2      block16-exact     7.9 ±  6.6    0.0    6.9    0.4    0.6     541  21576     52     0.47 converged

@@ -76,7 +76,7 @@ class EnhancedTriangleAlgorithm:
                  shrink_radius='legacy',
                  block_size=16, drop_skip=True, seed=None,
                  k_max=32, adapt_every=50, cost_ratio=20.0,
-                 drop_frac_max=0.1, k_init=16):
+                 drop_frac_max=0.1, k_init=16, guard=True):
         """zigzag_strategy: what to do when an i,j,i,j pivot cycle is detected.
           'midpoint' - pivot on the midpoint of the two cycling vertices
                        (the strategy suggested in the paper);
@@ -132,6 +132,9 @@ class EnhancedTriangleAlgorithm:
         self.anti_zigzag = anti_zigzag and zigzag_strategy is not None
         self.zigzag_strategy = zigzag_strategy if self.anti_zigzag else None
         self.step_mode = step_mode
+        # guard=False drops the MDM guard and the case-(b) away/toward
+        # fallback of the block step (Manno et al. 2018 style aggregation)
+        self.guard = guard
         # block_size='auto': adaptive block size (docs/aggregation_model.md
         # section 4).  Every adapt_every iterations the directional
         # diversity eta of the recent blocks is estimated from the exact
@@ -776,7 +779,9 @@ class EnhancedTriangleAlgorithm:
         gap1 = s[r1] - s[u1]
         delta_1 = g1 * gap1 - 0.5 * g1 * g1 * s1
         best, kind = delta_B, 'block'
-        if delta_1 > best:
+        # guard=False (Manno et al. 2018 style aggregation): always take the
+        # block step unless it is degenerate; no MDM guard, no case-(b) fallback
+        if (self.guard or not np.isfinite(delta_B)) and delta_1 > best:
             best, kind = delta_1, 'mdm'
         cap1 = self.wV.get(u1, 0.0)
         if self.block_auto:
@@ -807,7 +812,7 @@ class EnhancedTriangleAlgorithm:
                 support=len(self.wV), n_drops=self.n_drops,
                 t_pairs=t1 - t0, t_cols=t2 - t1, t_col1=t_col1, miss1=miss1,
                 t_assemble=t3 - t2, t_guard=0.0, t_single=0.0, kind=kind)
-        if s1 > self._eps_den and gap1 / s1 > cap1 * (1.0 + 1e-12):
+        if self.guard and s1 > self._eps_den and gap1 / s1 > cap1 * (1.0 + 1e-12):
             # Theorem 6 case (b): pair 1 capacity-clipped -> away/toward
             num_a = self.pq - self.b[u1] - self.pp + self.a[u1]
             den_a = self.pp - 2.0 * self.a[u1] + self.Vsq[u1]
@@ -955,7 +960,9 @@ class EnhancedTriangleAlgorithm:
         gap1 = s[r1] - s[u1]
         delta_1 = g1 * gap1 - 0.5 * g1 * g1 * s1
         best, kind = delta_B, 'block'
-        if delta_1 > best:
+        # guard=False (Manno et al. 2018 style aggregation): always take the
+        # block step unless it is degenerate; no MDM guard, no case-(b) fallback
+        if (self.guard or not np.isfinite(delta_B)) and delta_1 > best:
             best, kind = delta_1, 'mdm'
         cap1 = self.wW.get(u1, 0.0)
         if self.block_auto:
@@ -986,7 +993,7 @@ class EnhancedTriangleAlgorithm:
                 support=len(self.wW), n_drops=self.n_drops,
                 t_pairs=t1 - t0, t_cols=t2 - t1, t_col1=t_col1, miss1=miss1,
                 t_assemble=t3 - t2, t_guard=0.0, t_single=0.0, kind=kind)
-        if s1 > self._eps_den and gap1 / s1 > cap1 * (1.0 + 1e-12):
+        if self.guard and s1 > self._eps_den and gap1 / s1 > cap1 * (1.0 + 1e-12):
             num_a = self.pq - self.c[u1] - self.qq + self.e[u1]
             den_a = self.qq - 2.0 * self.e[u1] + self.Wsq[u1]
             if num_a > 0.0 and den_a > self._eps_den and cap1 < 1.0 - 1e-12:
